@@ -4,6 +4,10 @@ A directory of logistics companies in Ghana. A shipper finds a company by what t
 
 **Live demo:** [cargolinq.kampuscrave.workers.dev](https://cargolinq.kampuscrave.workers.dev). Demo sign-in: `demo@example.com` / `demo-password-123`. On the demo, payments are fake and the AI box knows three phrases: "tyres to Kumasi", "medicine to Tamale", "frozen food in Accra". Details: `docs/deploy.md`.
 
+## Made with Kiro
+
+CargoLinQ was made with [Kiro](https://kiro.dev). Every change has a spec in `.kiro/specs/`, and Kiro hooks run the checks. The site footer shows a "Made with Kiro" link on every page.
+
 CargoLinQ is built from the Skeleton Crew template. The template's own notes follow.
 
 # Skeleton Crew

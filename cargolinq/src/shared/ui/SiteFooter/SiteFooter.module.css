@@ -32,3 +32,11 @@
   font-size: 14px;
   color: #b8c2bb;
 }
+
+.kiro {
+  color: var(--white);
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}

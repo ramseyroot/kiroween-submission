@@ -44,6 +44,10 @@ A shipper finds a logistics company by cargo, vehicle and region, or types a sen
 - Demo sign-in: `demo@example.com` / `demo-password-123`. Payments are fake. The AI box knows three phrases on the demo: "tyres to Kumasi", "medicine to Tamale", "frozen food in Accra".
 - Notes: `cargolinq/docs/deploy.md`, `cargolinq/docs/plan/`.
 
+## Made with Kiro
+
+Both live sites show a "Made with Kiro" link in the footer of every page. It points to [kiro.dev](https://kiro.dev).
+
 ## How Kiro was used
 
 Every one of the three folders carries a `.kiro/` directory:
