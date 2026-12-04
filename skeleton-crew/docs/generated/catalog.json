@@ -1,0 +1,1127 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "name": "api.billing.cancelSubscription",
+      "class": "api",
+      "feature": "billing",
+      "file": "src/features/billing/steps/api/billing.cancelSubscription.ts",
+      "input": "CancelTargetSchema",
+      "output": "CancelTargetSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "forbidden",
+        "network",
+        "not_found",
+        "unexpected",
+        "upstream"
+      ],
+      "usedBy": [
+        "billing.cancel"
+      ]
+    },
+    {
+      "name": "api.billing.createCheckout",
+      "class": "api",
+      "feature": "billing",
+      "file": "src/features/billing/steps/api/billing.createCheckout.ts",
+      "input": "CheckoutPlanSchema",
+      "output": "CheckoutSchema",
+      "permissions": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "forbidden",
+        "network",
+        "not_found",
+        "unexpected",
+        "upstream",
+        "validation"
+      ],
+      "usedBy": [
+        "billing.checkout"
+      ]
+    },
+    {
+      "name": "api.billing.parseWebhook",
+      "class": "api",
+      "feature": "billing",
+      "file": "src/features/billing/steps/api/billing.parseWebhook.ts",
+      "input": "WebhookInputSchema",
+      "output": "PaymentEventSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected",
+        "validation"
+      ],
+      "usedBy": [
+        "billing.webhook"
+      ]
+    },
+    {
+      "name": "cache.profile.read",
+      "class": "cache",
+      "feature": "profile",
+      "file": "src/features/profile/steps/cache/profile.read.ts",
+      "input": "z.object({ userId: z.string() })",
+      "output": "z.object({ userId: z.string(), cached: ProfileSchema.nullable() })",
+      "permissions": {
+        "reads": [
+          "cache:profile"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "profile.view"
+      ]
+    },
+    {
+      "name": "cache.profile.write",
+      "class": "cache",
+      "feature": "profile",
+      "file": "src/features/profile/steps/cache/profile.write.ts",
+      "input": "ProfileSchema",
+      "output": "ProfileSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "cache:profile"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "profile.view"
+      ]
+    },
+    {
+      "name": "db.accounts.create",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.create.ts",
+      "input": "CredentialsSchema",
+      "output": "AccountSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "accounts"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "conflict",
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.signup"
+      ]
+    },
+    {
+      "name": "db.accounts.createSession",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.createSession.ts",
+      "input": "z.object({ accountId: z.string().min(1) })",
+      "output": "SessionSchema",
+      "permissions": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.start"
+      ]
+    },
+    {
+      "name": "db.accounts.endSession",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.endSession.ts",
+      "input": "z.object({ token: z.string() })",
+      "output": "z.object({ ended: z.literal(true) })",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.logout"
+      ]
+    },
+    {
+      "name": "db.accounts.get",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.get.ts",
+      "input": "z.object({ accountId: z.string().min(1) })",
+      "output": "AccountSchema",
+      "permissions": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.me"
+      ]
+    },
+    {
+      "name": "db.accounts.verifyPassword",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.verifyPassword.ts",
+      "input": "CredentialsSchema",
+      "output": "AccountSchema",
+      "permissions": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.login"
+      ]
+    },
+    {
+      "name": "db.accounts.verifySession",
+      "class": "db",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/db/accounts.verifySession.ts",
+      "input": "z.object({ token: z.string() })",
+      "output": "AccountSchema",
+      "permissions": {
+        "reads": [
+          "accounts",
+          "sessions"
+        ],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "accounts.whoami"
+      ]
+    },
+    {
+      "name": "db.billing.currentPlan",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.currentPlan.ts",
+      "input": "z.object({ principal: PrincipalSchema })",
+      "output": "CurrentPlanSchema",
+      "permissions": {
+        "reads": [
+          "plans",
+          "subscriptions"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "billing.plan"
+      ]
+    },
+    {
+      "name": "db.billing.findPlan",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.findPlan.ts",
+      "input": "CheckedCheckoutSchema",
+      "output": "CheckoutPlanSchema",
+      "permissions": {
+        "reads": [
+          "plans"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unauthorized",
+        "unexpected",
+        "validation"
+      ],
+      "usedBy": [
+        "billing.checkout"
+      ]
+    },
+    {
+      "name": "db.billing.findSubscription",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.findSubscription.ts",
+      "input": "z.object({ principal: PrincipalSchema })",
+      "output": "CancelTargetSchema",
+      "permissions": {
+        "reads": [
+          "subscriptions"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "billing.cancel"
+      ]
+    },
+    {
+      "name": "db.billing.markCancelled",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.markCancelled.ts",
+      "input": "CancelTargetSchema",
+      "output": "z.object({ accountId: z.string(), status: z.literal(\"cancelled\") })",
+      "permissions": {
+        "reads": [
+          "subscriptions"
+        ],
+        "writes": [
+          "subscriptions"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "billing.cancel"
+      ]
+    },
+    {
+      "name": "db.billing.recordEvent",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.recordEvent.ts",
+      "input": "PaymentEventSchema",
+      "output": "RecordedEventSchema",
+      "permissions": {
+        "reads": [
+          "payment_events"
+        ],
+        "writes": [
+          "payment_events"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "billing.webhook"
+      ]
+    },
+    {
+      "name": "db.billing.setPlan",
+      "class": "db",
+      "feature": "billing",
+      "file": "src/features/billing/steps/db/billing.setPlan.ts",
+      "input": "RecordedEventSchema",
+      "output": "AppliedSchema",
+      "permissions": {
+        "reads": [
+          "plans",
+          "subscriptions"
+        ],
+        "writes": [
+          "payment_events",
+          "subscriptions"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "billing.webhook"
+      ]
+    },
+    {
+      "name": "db.keys.create",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.create.ts",
+      "input": "CheckedCreateSchema",
+      "output": "CreatedKeySchema",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "conflict",
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.create"
+      ]
+    },
+    {
+      "name": "db.keys.list",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.list.ts",
+      "input": "z.object({ principal: PrincipalSchema })",
+      "output": "z.object({ keys: z.array(KeyRowSchema) })",
+      "permissions": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.list"
+      ]
+    },
+    {
+      "name": "db.keys.revoke",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.revoke.ts",
+      "input": "z.object({ principal: PrincipalSchema, keyId: z.string().min(1) })",
+      "output": "z.object({ id: z.string(), revokedAt: z.string() })",
+      "permissions": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "forbidden",
+        "network",
+        "not_found",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.revoke"
+      ]
+    },
+    {
+      "name": "db.keys.rotate",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.rotate.ts",
+      "input": "z.object({ principal: PrincipalSchema, keyId: z.string().min(1) })",
+      "output": "CreatedKeySchema.extend({ replacedId: z.string() })",
+      "permissions": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "conflict",
+        "forbidden",
+        "network",
+        "not_found",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.rotate"
+      ]
+    },
+    {
+      "name": "db.keys.touch",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.touch.ts",
+      "input": "VerifiedKeySchema",
+      "output": "VerifiedKeySchema",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.verify"
+      ]
+    },
+    {
+      "name": "db.keys.verify",
+      "class": "db",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/db/keys.verify.ts",
+      "input": "z.object({ key: z.string() })",
+      "output": "VerifiedKeySchema",
+      "permissions": {
+        "reads": [
+          "accounts",
+          "api_keys"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "keys.verify"
+      ]
+    },
+    {
+      "name": "db.usage.increment",
+      "class": "db",
+      "feature": "usage",
+      "file": "src/features/usage/steps/db/usage.increment.ts",
+      "input": "RecordRequestSchema",
+      "output": "z.object({ counterKey: z.string(), total: z.number().int() })",
+      "permissions": {
+        "reads": [
+          "usage_counters"
+        ],
+        "writes": [
+          "usage_counters"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unexpected"
+      ],
+      "usedBy": [
+        "usage.record"
+      ]
+    },
+    {
+      "name": "db.usage.listMonth",
+      "class": "db",
+      "feature": "usage",
+      "file": "src/features/usage/steps/db/usage.listMonth.ts",
+      "input": "z.object({ principal: PrincipalSchema })",
+      "output": "MonthRowsSchema",
+      "permissions": {
+        "reads": [
+          "usage_counters"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "unauthorized",
+        "unexpected"
+      ],
+      "usedBy": [
+        "usage.month"
+      ]
+    },
+    {
+      "name": "db.user.findProfile",
+      "class": "db",
+      "feature": "profile",
+      "file": "src/features/profile/steps/db/user.findProfile.ts",
+      "input": "z.object({ userId: z.string(), cached: ProfileSchema.nullish() })",
+      "output": "ProfileSchema",
+      "permissions": {
+        "reads": [
+          "users"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "profile.view"
+      ]
+    },
+    {
+      "name": "db.user.setDisplayName",
+      "class": "db",
+      "feature": "profile",
+      "file": "src/features/profile/steps/db/user.setDisplayName.ts",
+      "input": "z.object({ userId: z.string(), displayName: z.string() })",
+      "output": "ProfileSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [
+          "users"
+        ],
+        "storage": []
+      },
+      "errors": [
+        "conflict",
+        "network",
+        "not_found",
+        "unexpected"
+      ],
+      "usedBy": [
+        "profile.save"
+      ]
+    },
+    {
+      "name": "pure.accounts.parseLogin",
+      "class": "pure",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/pure/accounts.parseLogin.ts",
+      "input": "z.object({ email: z.string(), password: z.string() })",
+      "output": "CredentialsSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "validation"
+      ],
+      "usedBy": [
+        "accounts.login"
+      ]
+    },
+    {
+      "name": "pure.accounts.parseSignup",
+      "class": "pure",
+      "feature": "accounts",
+      "file": "src/features/accounts/steps/pure/accounts.parseSignup.ts",
+      "input": "z.object({ email: z.string(), password: z.string() })",
+      "output": "CredentialsSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "validation"
+      ],
+      "usedBy": [
+        "accounts.signup"
+      ]
+    },
+    {
+      "name": "pure.billing.parseCheckout",
+      "class": "pure",
+      "feature": "billing",
+      "file": "src/features/billing/steps/pure/billing.parseCheckout.ts",
+      "input": "CheckoutRequestSchema",
+      "output": "CheckedCheckoutSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "unauthorized",
+        "validation"
+      ],
+      "usedBy": [
+        "billing.checkout"
+      ]
+    },
+    {
+      "name": "pure.billing.planAllows",
+      "class": "pure",
+      "feature": "billing",
+      "file": "src/features/billing/steps/pure/billing.planAllows.ts",
+      "input": "z.object({ features: z.array(z.string()), feature: z.string() })",
+      "output": "z.object({ allowed: z.boolean() })",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [],
+      "usedBy": [
+        "billing.entitlement"
+      ]
+    },
+    {
+      "name": "pure.keys.parseCreate",
+      "class": "pure",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/steps/pure/keys.parseCreate.ts",
+      "input": "CreateRequestSchema",
+      "output": "CheckedCreateSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "unauthorized",
+        "validation"
+      ],
+      "usedBy": [
+        "keys.create"
+      ]
+    },
+    {
+      "name": "pure.profile.parseForm",
+      "class": "pure",
+      "feature": "profile",
+      "file": "src/features/profile/steps/pure/profile.parseForm.ts",
+      "input": "z.object({ userId: z.string().min(1), displayName: z.string() })",
+      "output": "z.object({ userId: z.string().min(1), displayName: z.string().min(1).max(60) })",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "validation"
+      ],
+      "usedBy": [
+        "profile.save"
+      ]
+    },
+    {
+      "name": "pure.usage.summarize",
+      "class": "pure",
+      "feature": "usage",
+      "file": "src/features/usage/steps/pure/usage.summarize.ts",
+      "input": "MonthRowsSchema",
+      "output": "UsageMonthSchema",
+      "permissions": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [],
+      "usedBy": [
+        "usage.month"
+      ]
+    }
+  ],
+  "strips": [
+    {
+      "name": "accounts.login",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.login.strip.ts",
+      "steps": [
+        "pure.accounts.parseLogin",
+        "db.accounts.verifyPassword"
+      ],
+      "budget": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "accounts.logout",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.logout.strip.ts",
+      "steps": [
+        "db.accounts.endSession"
+      ],
+      "budget": {
+        "reads": [],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "accounts.me",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.me.strip.ts",
+      "steps": [
+        "db.accounts.get"
+      ],
+      "budget": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "accounts.signup",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.signup.strip.ts",
+      "steps": [
+        "pure.accounts.parseSignup",
+        "db.accounts.create"
+      ],
+      "budget": {
+        "reads": [],
+        "writes": [
+          "accounts"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "accounts.start",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.start.strip.ts",
+      "steps": [
+        "db.accounts.createSession"
+      ],
+      "budget": {
+        "reads": [
+          "accounts"
+        ],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "accounts.whoami",
+      "feature": "accounts",
+      "file": "src/features/accounts/strips/accounts.whoami.strip.ts",
+      "steps": [
+        "db.accounts.verifySession"
+      ],
+      "budget": {
+        "reads": [
+          "accounts",
+          "sessions"
+        ],
+        "writes": [
+          "sessions"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "billing.cancel",
+      "feature": "billing",
+      "file": "src/features/billing/strips/billing.cancel.strip.ts",
+      "steps": [
+        "db.billing.findSubscription",
+        "api.billing.cancelSubscription",
+        "db.billing.markCancelled"
+      ],
+      "budget": {
+        "reads": [
+          "subscriptions"
+        ],
+        "writes": [
+          "subscriptions"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "billing.checkout",
+      "feature": "billing",
+      "file": "src/features/billing/strips/billing.checkout.strip.ts",
+      "steps": [
+        "pure.billing.parseCheckout",
+        "db.billing.findPlan",
+        "api.billing.createCheckout"
+      ],
+      "budget": {
+        "reads": [
+          "accounts",
+          "plans"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "billing.entitlement",
+      "feature": "billing",
+      "file": "src/features/billing/strips/billing.entitlement.strip.ts",
+      "steps": [
+        "pure.billing.planAllows"
+      ],
+      "budget": {
+        "reads": [],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "billing.plan",
+      "feature": "billing",
+      "file": "src/features/billing/strips/billing.plan.strip.ts",
+      "steps": [
+        "db.billing.currentPlan"
+      ],
+      "budget": {
+        "reads": [
+          "plans",
+          "subscriptions"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "billing.webhook",
+      "feature": "billing",
+      "file": "src/features/billing/strips/billing.webhook.strip.ts",
+      "steps": [
+        "api.billing.parseWebhook",
+        "db.billing.recordEvent",
+        "db.billing.setPlan"
+      ],
+      "budget": {
+        "reads": [
+          "payment_events",
+          "plans",
+          "subscriptions"
+        ],
+        "writes": [
+          "payment_events",
+          "subscriptions"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "keys.create",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/strips/keys.create.strip.ts",
+      "steps": [
+        "pure.keys.parseCreate",
+        "db.keys.create"
+      ],
+      "budget": {
+        "reads": [],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "keys.list",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/strips/keys.list.strip.ts",
+      "steps": [
+        "db.keys.list"
+      ],
+      "budget": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "keys.revoke",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/strips/keys.revoke.strip.ts",
+      "steps": [
+        "db.keys.revoke"
+      ],
+      "budget": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "keys.rotate",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/strips/keys.rotate.strip.ts",
+      "steps": [
+        "db.keys.rotate"
+      ],
+      "budget": {
+        "reads": [
+          "api_keys"
+        ],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "keys.verify",
+      "feature": "api-keys",
+      "file": "src/features/api-keys/strips/keys.verify.strip.ts",
+      "steps": [
+        "db.keys.verify",
+        "db.keys.touch"
+      ],
+      "budget": {
+        "reads": [
+          "accounts",
+          "api_keys"
+        ],
+        "writes": [
+          "api_keys"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "profile.save",
+      "feature": "profile",
+      "file": "src/features/profile/strips/profile.save.strip.ts",
+      "steps": [
+        "pure.profile.parseForm",
+        "db.user.setDisplayName"
+      ],
+      "budget": {
+        "reads": [
+          "users"
+        ],
+        "writes": [
+          "users"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "profile.view",
+      "feature": "profile",
+      "file": "src/features/profile/strips/profile.view.strip.ts",
+      "steps": [
+        "cache.profile.read",
+        "db.user.findProfile",
+        "cache.profile.write"
+      ],
+      "budget": {
+        "reads": [
+          "cache:profile",
+          "users"
+        ],
+        "writes": [
+          "cache:profile"
+        ],
+        "storage": []
+      }
+    },
+    {
+      "name": "usage.month",
+      "feature": "usage",
+      "file": "src/features/usage/strips/usage.month.strip.ts",
+      "steps": [
+        "db.usage.listMonth",
+        "pure.usage.summarize"
+      ],
+      "budget": {
+        "reads": [
+          "usage_counters"
+        ],
+        "writes": [],
+        "storage": []
+      }
+    },
+    {
+      "name": "usage.record",
+      "feature": "usage",
+      "file": "src/features/usage/strips/usage.record.strip.ts",
+      "steps": [
+        "db.usage.increment"
+      ],
+      "budget": {
+        "reads": [
+          "usage_counters"
+        ],
+        "writes": [
+          "usage_counters"
+        ],
+        "storage": []
+      }
+    }
+  ]
+}

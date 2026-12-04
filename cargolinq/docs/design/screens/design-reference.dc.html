@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CargoLinQ — Design reference</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 2700px; box-sizing: border-box; padding: 40px; background: #FFFFFF; font-family: 'Barlow', system-ui, sans-serif; color: #111511; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column; gap: 36px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 3px solid #111511; padding-bottom: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#FFC72C"/><rect x="12" y="28" width="47" height="33" fill="#111511"/><path d="M61 37H74L85 49V61H61Z" fill="#111511"/><path d="M65 41H72L79 49H65Z" fill="#FFC72C"/><circle cx="27" cy="66" r="12" fill="#FFC72C"/><circle cx="27" cy="66" r="9" fill="#111511"/><circle cx="72" cy="66" r="12.5" fill="#FFC72C"/><circle cx="72" cy="66" r="8" fill="none" stroke="#111511" stroke-width="5"/><path d="M77.8 71.8 85 79" stroke="#111511" stroke-width="5" stroke-linecap="square"/></svg>
+<div>
+<p style="margin: 0 0 4px; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #4B524D">CargoLinQ · Handoff</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; text-transform: uppercase">Design reference</h1>
+</div>
+</div>
+<p style="margin: 0; max-width: 520px; font-size: 16px; color: #2C332E">Use with docs/ui-contract.md. The contract decides what each screen shows and says; this board decides how it looks.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">1 · Colour</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #111511"></div><strong>Road black</strong><code style="font-size: 13px">#111511</code><span style="font-size: 13px; color: #4B524D">Text, footer, dark buttons</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #FFC72C"></div><strong>Signal yellow</strong><code style="font-size: 13px">#FFC72C</code><span style="font-size: 13px; color: #4B524D">Main action, Pending, logo. Black text only on it</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #0B5D3B"></div><strong>Site green</strong><code style="font-size: 13px">#0B5D3B</code><span style="font-size: 13px; color: #4B524D">Header, Verified, links</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #DCEBE2"></div><strong>Green tint</strong><code style="font-size: 13px">#DCEBE2</code><span style="font-size: 13px; color: #4B524D">Success and AI notices, Free badge</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #B42318"></div><strong>Error red</strong><code style="font-size: 13px">#B42318 · tint #FDECEA</code><span style="font-size: 13px; color: #4B524D">Errors and Revoke only</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #F1F4F2; border: 1px solid #D5DDD8; box-sizing: border-box"></div><strong>Panel</strong><code style="font-size: 13px">#F1F4F2</code><span style="font-size: 13px; color: #4B524D">Page bands, chips, rows</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #D5DDD8"></div><strong>Border</strong><code style="font-size: 13px">#D5DDD8</code><span style="font-size: 13px; color: #4B524D">Card and field borders, 2px</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #2C332E"></div><strong>Body text</strong><code style="font-size: 13px">#2C332E</code><span style="font-size: 13px; color: #4B524D">Paragraphs</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #4B524D"></div><strong>Muted text</strong><code style="font-size: 13px">#4B524D</code><span style="font-size: 13px; color: #4B524D">Help text, labels (passes 4.5:1)</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #FFF4D1; border: 1px solid #F0DC9A; box-sizing: border-box"></div><strong>Price tint</strong><code style="font-size: 13px">#FFF4D1</code><span style="font-size: 13px; color: #4B524D">Company price text</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #2C332E"><strong>Rules:</strong> yellow is a background, never text on white. Status is never colour alone: each tag has its own shape (solid, filled, dashed) and word.</p>
+</section>
+
+<section style="display: flex; gap: 32px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">2 · Type</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #E1E7E3">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; text-transform: uppercase">Hero</span><span style="font-size: 13px; color: #4B524D; text-align: right">Barlow Condensed 700, uppercase<br>42 → 82px, line 0.95</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; text-transform: uppercase">Page title</span><span style="font-size: 13px; color: #4B524D; text-align: right">Condensed 700 · 32 → 44px</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; text-transform: uppercase">Section</span><span style="font-size: 13px; color: #4B524D; text-align: right">Condensed 700 · 28px</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase">Field label</span><span style="font-size: 13px; color: #4B524D; text-align: right">Condensed 700 · 16px, or Barlow 700 · 15px</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-weight: 700; font-size: 18px">Card title</span><span style="font-size: 13px; color: #4B524D; text-align: right">Barlow 700 · 18–19px</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-size: 16px">Body text and every input</span><span style="font-size: 13px; color: #4B524D; text-align: right">Barlow 400 · 16px (inputs never below 16)</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #E1E7E3"><span style="font-size: 13px; color: #4B524D">Help text</span><span style="font-size: 13px; color: #4B524D; text-align: right">Barlow 400 · 13px, muted</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0"><code style="font-family: ui-monospace, Menlo, monospace; font-size: 15px">cq_8F2K••••</code><span style="font-size: 13px; color: #4B524D; text-align: right">System mono · keys, codes, references</span></div>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">3 · Space and layout</h2>
+<div style="display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 15px; padding: 14px 16px; border-radius: 8px; background: #F1F4F2">
+<strong>Container</strong><span>max 1280px, centred</span>
+<strong>Side gutters</strong><span>16px phone → 24px desktop: clamp(16px, 4%, 24px)</span>
+<strong>Header</strong><span>56px; on phones the main nav becomes a 44px scrolling row below</span>
+<strong>Top of page</strong><span>Page title starts 16–24px under the header. No tall heroes on app screens</span>
+<strong>Section padding</strong><span>20–48px vertical, scales with width</span>
+<strong>Gaps</strong><span>6 · 8 · 10 · 14 · 16 · 24px</span>
+<strong>Corners</strong><span>4px badges · 6px fields and buttons · 8px cards</span>
+<strong>Borders</strong><span>2px, #D5DDD8; dashed = unknown, empty or soon</span>
+<strong>Touch sizes</strong><span>44px min · 48px fields · 52–56px main buttons</span>
+<strong>Rail + content</strong><span>flex-wrap: rail flex 1 1 280px, content flex 999 1 560px. Stacks on phones, no media queries</span>
+<strong>Card grids</strong><span>repeat(auto-fill, minmax(290px, 1fr))</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">4 · Status and badges</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 14px; color: #4B524D">Company tag</span><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; background: #0B5D3B; color: #FFFFFF; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Verified</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; background: #FFC72C; color: #111511; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pending</span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border: 2px dashed #111511; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px; box-sizing: border-box">No account</span>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 9px; background: #111511; color: #FFFFFF; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px">Suspended</span>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 14px; color: #4B524D">API key state</span><div style="display: flex; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: #0B5D3B; color: #FFFFFF; font-size: 12px; font-weight: 700; text-transform: uppercase">Active</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: #E1E7E3; color: #2C332E; font-size: 12px; font-weight: 700; text-transform: uppercase">Expired</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; border: 1.5px dashed #4B524D; color: #2C332E; font-size: 12px; font-weight: 700; text-transform: uppercase; box-sizing: border-box">Revoked</span>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 14px; color: #4B524D">Service access</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; background: #111511; color: #FFFFFF; font-size: 12px; font-weight: 700; text-transform: uppercase">Web</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; background: #FFC72C; color: #111511; font-size: 12px; font-weight: 700; text-transform: uppercase">API</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; background: #DCEBE2; color: #0B5D3B; font-size: 12px; font-weight: 700; text-transform: uppercase">Free</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1.5px solid #111511; font-size: 12px; font-weight: 700; text-transform: uppercase; box-sizing: border-box">Sign in</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1.5px solid #111511; font-size: 12px; font-weight: 700; text-transform: uppercase; box-sizing: border-box">Paid plans</span>
+<span style="height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 4px; border: 1.5px dashed #4B524D; color: #4B524D; font-size: 12px; font-weight: 700; text-transform: uppercase; box-sizing: border-box">Coming soon</span>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 14px; color: #4B524D">Cargo icons (always with the word)</span><div style="display: flex; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: #F1F4F2; border-radius: 4px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5 14.5 14.5"/></svg>Drugs</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: #F1F4F2; border-radius: 4px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5c-3-2-7.5-.5-7.5 4.5 0 4 3 8 5 8 1 0 1.5-.5 2.5-.5s1.5.5 2.5.5c2 0 5-4 5-8 0-5-4.5-6.5-7.5-4.5z"/><path d="M12 7.5c0-2 1-3.5 3-4.5"/></svg>Food</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: #F1F4F2; border-radius: 4px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>Tyres</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: #F1F4F2; border-radius: 4px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>General</span>
+</div></div>
+</div>
+</section>
+
+<section style="display: flex; gap: 32px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">5 · Buttons</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 52px; display: grid; place-items: center; border-radius: 6px; background: #FFC72C; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">Find carriers</span><span style="font-size: 14px; color: #2C332E">Main action. One per screen.</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 52px; display: grid; place-items: center; border-radius: 6px; background: #111511; color: #FFFFFF; font-weight: 700">Next page →</span><span style="font-size: 14px; color: #2C332E">Second action, paging, copy key</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 48px; display: grid; place-items: center; border-radius: 6px; border: 2px solid #111511; font-weight: 700; box-sizing: border-box">Rotate</span><span style="font-size: 14px; color: #2C332E">Quiet action</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 48px; display: grid; place-items: center; border-radius: 6px; border: 2px solid #B42318; color: #B42318; font-weight: 700; box-sizing: border-box">Revoke</span><span style="font-size: 14px; color: #2C332E">Destructive. Never filled red</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 44px; display: grid; place-items: center; border-radius: 6px; border: 2px dashed #111511; font-weight: 700; box-sizing: border-box">+ Add another vehicle</span><span style="font-size: 14px; color: #2C332E">Adds a form row (a submit, works without script)</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 230px; height: 52px; display: grid; place-items: center; border-radius: 6px; border: 2px dashed #A9B2AC; color: #2C332E; font-weight: 700; box-sizing: border-box">You are on this plan</span><span style="font-size: 14px; color: #2C332E">Not available / current</span></div>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">6 · Fields</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Company name</span><input type="text" value="Kumasi Cold Freight" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px"><span style="font-size: 13px; color: #4B524D">Help text sits under the field, always visible.</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Phone numbers</span><input type="text" value="0201187" aria-invalid="true" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #B42318; border-radius: 6px; font: inherit; font-size: 16px"><span style="display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 700; color: #B42318"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Please check the phone numbers.</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">At least</span><span style="display: flex; height: 48px; border: 2px solid #D5DDD8; border-radius: 6px; box-sizing: border-box; overflow: hidden"><input type="number" value="2000" style="flex: 1; min-width: 0; border: 0; padding: 0 12px; font: inherit; font-size: 16px"><span style="display: flex; align-items: center; padding: 0 12px; background: #F1F4F2">kg</span></span></label>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">7 · Notices and screen states</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 6px; background: #DCEBE2; color: #0B3D27; font-weight: 700; font-size: 15px">Success · saved</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 6px; background: #DCEBE2; color: #0B3D27; font-weight: 600; font-size: 15px">Info · the AI chose these filters</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 6px; background: #FFC72C; font-weight: 700; font-size: 15px">Warning · daily AI limit reached</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 6px; border: 2px dashed #8A928C; font-weight: 700; font-size: 15px">Off / unknown · AI is off</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 6px; background: #FDECEA; border: 2px solid #B42318; color: #7A1A12; font-weight: 600; font-size: 15px">Message error · shown word for word</div>
+<div style="display: flex; flex-direction: column; padding: 12px 14px; border-radius: 6px; background: #FDECEA; border: 2px solid #B42318; color: #7A1A12; font-size: 15px"><strong>Reference error · fixed text</strong><span style="font-size: 13px">+ code in mono</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: 14px">
+<div style="padding: 12px; border-radius: 8px; background: #F1F4F2"><strong>Loading</strong><br>Grey blocks the size of the real content. aria-busy on the region.</div>
+<div style="padding: 12px; border-radius: 8px; border: 2px dashed #A9B2AC"><strong>Empty</strong><br>Dashed box, icon, the contract's sentence, one way out.</div>
+<div style="padding: 12px; border-radius: 8px; border: 2px solid #D5DDD8"><strong>Ready</strong><br>The screen as drawn.</div>
+<div style="padding: 12px; border-radius: 8px; background: #FDECEA; color: #7A1A12"><strong>Error</strong><br>Replaces the results area; filters and nav stay usable.</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 8px; background: #111511; color: #FFFFFF">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase; color: #FFC72C">8 · Notes for building</h2>
+<ul style="margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; font-size: 15px">
+<li>All copy in quotes in the UI contract is used word for word.</li>
+<li>Every form is a plain HTML form; expanding panels use &lt;details&gt;.</li>
+<li>Layout reflows by itself (flex-wrap, auto-fill grids, clamp). Media queries are optional.</li>
+<li>Header: logo · nav · actions on one 56px row; below ~760px the nav drops to a scrolling row.</li>
+<li>Account pages share the tab row: API keys · Usage · Billing · Your company.</li>
+<li>Prices: priceMinor ÷ 100, shown as “GHS 1,200”. Never invent a price.</li>
+<li>A new or rotated key appears once in the yellow panel with Copy; it is never shown again.</li>
+<li>Phone numbers are tel: links, 52px tall; the first one is yellow.</li>
+<li>“No account” and “details unknown” always use dashed borders.</li>
+<li>Icons: 1.75px stroke, 24 grid, aria-hidden, always next to a word.</li>
+</ul>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

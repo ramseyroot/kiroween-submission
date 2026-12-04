@@ -1,0 +1,40 @@
+.wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, calc(1.5vw + 24px), 44px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.aside {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.lead {
+  max-width: 70ch;
+  color: var(--text);
+}

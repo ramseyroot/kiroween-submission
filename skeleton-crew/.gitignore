@@ -1,0 +1,11 @@
+.conformance/
+node_modules/
+.env*
+!.env.example
+.worktrees/
+!scripts/conformance/test/fixtures/**/.env*
+.data/
+.next/
+storybook-static/
+next-env.d.ts
+*.tsbuildinfo

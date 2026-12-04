@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CargoLinQ — Your company</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Barlow', system-ui, sans-serif; color: #111511; background: #FFFFFF; font-size: 16px; line-height: 1.5">
+
+<header style="background: #0B5D3B; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 4%, 24px); box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px">
+<a href="Signage.dc.html" style="height: 56px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#FFC72C"/><rect x="12" y="28" width="47" height="33" fill="#111511"/><path d="M61 37H74L85 49V61H61Z" fill="#111511"/><circle cx="27" cy="66" r="12.5" fill="#FFC72C"/><circle cx="27" cy="66" r="10" fill="#111511"/><circle cx="72" cy="66" r="13" fill="#FFC72C"/><circle cx="72" cy="66" r="8" fill="none" stroke="#111511" stroke-width="6"/><path d="M77.8 71.8 85 79" stroke="#111511" stroke-width="6" stroke-linecap="square"/></svg>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 0.01em; text-transform: uppercase">CargoLin<span style="color: #FFC72C">Q</span></span>
+</a>
+<nav aria-label="Main" style="flex: 1 1 calc((760px - 100%) * 999); min-width: 0; display: flex; overflow-x: auto; padding-right: clamp(0px, calc((100% - 760px) * 999), 250px); box-sizing: border-box">
+<a href="Search.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Search</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Services</a>
+<a href="Pricing.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Pricing</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Developers</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; box-shadow: inset 0 -3px 0 #FFC72C">List your company</a>
+</nav>
+<div style="position: absolute; top: 0; right: clamp(16px, 4%, 24px); height: 56px; display: flex; align-items: center; gap: 8px">
+<sc-if value="{{ isVisitor }}" hint-placeholder-val="{{ false }}"><a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Sign in</a></sc-if>
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}"><a href="#" aria-label="Your account" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; color: #0B5D3B; text-decoration: none; font-weight: 700; font-size: 15px">AK</a></sc-if>
+</div>
+</div>
+</header>
+
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+<div style="background: #F1F4F2; border-bottom: 1px solid #D5DDD8">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 16px clamp(16px, 4%, 24px) 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #4B524D">Your account</p>
+<nav aria-label="Account" style="display: flex; overflow-x: auto; gap: 4px; margin: 0 -4px">
+<a href="Keys.dc.html" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">API keys</a>
+<a href="#" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">Usage</a>
+<a href="Pricing.dc.html" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">Billing</a>
+<a href="#" aria-current="page" style="height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 6px 6px 0 0; background: #FFFFFF; color: #111511; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: inset 0 3px 0 #111511">Your company</a>
+</nav>
+</div>
+</div>
+</sc-if>
+
+<main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 4%, 24px) 40px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(32px, calc(1.5vw + 24px), 44px); line-height: 1; text-transform: uppercase">Your company</h1>
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: #FFC72C; color: #111511; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pending</span></sc-if>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; background: #111511; color: #FFFFFF; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px">Suspended</span></sc-if>
+</div>
+
+<sc-if value="{{ isVisitor }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border: 2px solid #D5DDD8; border-radius: 8px">
+<p style="margin: 0; font-size: 19px; font-weight: 700">Please sign in to add or change your company.</p>
+<a href="#" style="height: 52px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 6px; background: #FFC72C; color: #111511; font-weight: 700; text-decoration: none">Sign in</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border: 2px dashed #111511; border-radius: 8px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<p style="margin: 0; font-size: 18px; font-weight: 700">This company cannot be changed here.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; color: #2C332E; max-width: 46em">Shippers see this on your company page and in search. A new or changed company stays Pending until we check it.</p>
+
+<sc-if value="{{ savedNew }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-radius: 8px; background: #DCEBE2; color: #0B3D27; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Your company is saved. It is now pending a check.</div></sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-radius: 8px; background: #DCEBE2; color: #0B3D27; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Your company is saved.</div></sc-if>
+<sc-if value="{{ errField }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-radius: 8px; background: #FDECEA; border: 2px solid #B42318; color: #7A1A12; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Please check the phone numbers. <a href="#phones" style="color: #7A1A12">Go to the field</a></span></div></sc-if>
+<sc-if value="{{ errRef }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 8px; background: #FDECEA; border: 2px solid #B42318; color: #7A1A12"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg><span><strong>Something went wrong on our side. Please try again.</strong><br><span style="font-size: 14px">Reference: <code style="font-family: ui-monospace, Menlo, monospace; background: #FFFFFF; padding: 2px 6px; border-radius: 4px; color: #111511">[REFERENCE_CODE]</code></span></span></div></sc-if>
+
+<form action="/company" method="post" style="display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<fieldset style="flex: 1 1 360px; min-width: 0; margin: 0; padding: 16px; border: 2px solid #D5DDD8; border-radius: 8px; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase"><span style="display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 4px; background: #111511; color: #FFC72C; font-size: 18px">1</span>Company</legend>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Company name</span><input name="name" type="text" required maxlength="80" value="Kumasi Cold Freight" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px"><span style="font-size: 13px; color: #4B524D">Up to 80 characters.</span></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">City</span><input name="city" type="text" required maxlength="60" value="Kumasi" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Region</span><select name="region" required style="height: 48px; padding: 0 10px; border: 2px solid #D5DDD8; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 16px; color: #111511"><option value="">Choose a region</option><option>Ahafo</option><option selected>Ashanti</option><option>Bono</option><option>Bono East</option><option>Central</option><option>Eastern</option><option>Greater Accra</option><option>North East</option><option>Northern</option><option>Oti</option><option>Savannah</option><option>Upper East</option><option>Upper West</option><option>Volta</option><option>Western</option><option>Western North</option></select></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Address <span style="font-weight: 400; color: #4B524D">(optional)</span></span><input name="address" type="text" maxlength="200" value="Plot 14, Suame Industrial Area" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px"></label>
+</fieldset>
+
+<fieldset style="flex: 1 1 360px; min-width: 0; margin: 0; padding: 16px; border: 2px solid #D5DDD8; border-radius: 8px; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase"><span style="display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 4px; background: #111511; color: #FFC72C; font-size: 18px">2</span>Contact</legend>
+<label id="phones" style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Phone numbers</span><textarea name="phones" required rows="3" aria-invalid="{{ errField }}" style="box-sizing: border-box; padding: 10px 12px; border: {{ phoneBorder }}; border-radius: 6px; font: inherit; font-size: 16px; resize: vertical">{{ phoneValue }}</textarea>
+<sc-if value="{{ errField }}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 700; color: #B42318"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Please check the phone numbers.</span></sc-if>
+<span style="font-size: 13px; color: #4B524D">1 to 5 numbers, one per line or separated by commas. Digits, spaces, + and - only.</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 15px">Email <span style="font-weight: 400; color: #4B524D">(optional)</span></span><input name="email" type="email" maxlength="120" value="dispatch@kumasicoldfreight.example" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px"></label>
+</fieldset>
+</div>
+
+<fieldset style="margin: 0; padding: 16px; border: 2px solid #D5DDD8; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<legend style="padding: 0 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase"><span style="display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 4px; background: #111511; color: #FFC72C; font-size: 18px">3</span>Vehicles</legend>
+<p style="margin: 0; font-size: 14px; color: #4B524D">Up to 20 vehicles. A row with no type is skipped.</p>
+<sc-for list="{{ vehicles }}" as="v" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; align-items: end; padding: 12px; border-radius: 6px; background: #F1F4F2">
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">Vehicle {{ v.n }} · type</span><select name="vehicleType" style="height: 48px; padding: 0 10px; border: 2px solid #D5DDD8; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 16px; color: #111511"><option value="">None</option><option selected="{{ v.isMotorbike }}">Motorbike</option><option selected="{{ v.isVan }}">Van</option><option selected="{{ v.isPickup }}">Pickup</option><option selected="{{ v.isTruck }}">Truck</option><option>Trailer</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">Capacity (kg)</span><input name="capacityKg" type="number" min="1" value="{{ v.kg }}" style="height: 48px; box-sizing: border-box; padding: 0 10px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 14px">Volume (m³) <span style="font-weight: 400; color: #4B524D">optional</span></span><input name="volumeM3" type="number" min="0.1" step="0.1" value="{{ v.vol }}" style="height: 48px; box-sizing: border-box; padding: 0 10px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px; background: #FFFFFF"></label>
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; background: #FFFFFF; font-weight: 700; font-size: 15px; box-sizing: border-box; cursor: pointer"><input type="checkbox" name="refrigerated" checked="{{ v.cold }}" style="width: 20px; height: 20px; margin: 0; accent-color: #111511">Refrigerated</label>
+</div>
+</sc-for>
+<button type="submit" name="addVehicle" value="1" style="align-self: flex-start; height: 44px; padding: 0 16px; border: 2px dashed #111511; border-radius: 6px; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">+ Add another vehicle</button>
+</fieldset>
+
+<fieldset style="margin: 0; padding: 16px; border: 2px solid #D5DDD8; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<legend style="padding: 0 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase"><span style="display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 4px; background: #111511; color: #FFC72C; font-size: 18px">4</span>Services and prices</legend>
+<p style="margin: 0; font-size: 14px; color: #4B524D">Up to 10 services. An empty row is skipped.</p>
+<sc-for list="{{ services }}" as="s" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 6px; background: #F1F4F2">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; text-transform: uppercase">Service {{ s.n }}</span>
+<div role="group" aria-label="Cargo types for service {{ s.n }}" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; font-size: 14px">Cargo types</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ s.cargo }}" as="c" hint-placeholder-count="4"><label style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 2px solid #D5DDD8; border-radius: 6px; background: #FFFFFF; font-weight: 600; font-size: 15px; box-sizing: border-box; cursor: pointer"><input type="checkbox" name="cargoTypes" checked="{{ c.on }}" style="width: 18px; height: 18px; margin: 0; accent-color: #111511">{{ c.label }}</label></sc-for>
+</div>
+</div>
+<details style="border: 2px solid #D5DDD8; border-radius: 6px; background: #FFFFFF">
+<summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 12px; font-weight: 700; font-size: 15px">Regions served · {{ s.regionSummary }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; padding: 4px 12px 12px">
+<sc-for list="{{ s.regions }}" as="r" hint-placeholder-count="16"><label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 15px; cursor: pointer"><input type="checkbox" name="regions" checked="{{ r.on }}" style="width: 18px; height: 18px; margin: 0; accent-color: #111511">{{ r.label }}</label></sc-for>
+</div>
+</details>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 14px">Price <span style="font-weight: 400; color: #4B524D">(optional)</span></span><textarea name="priceRule" maxlength="300" rows="2" placeholder="e.g. From GHS … per trip inside Ashanti" style="box-sizing: border-box; padding: 10px 12px; border: 2px solid #D5DDD8; border-radius: 6px; font: inherit; font-size: 16px; resize: vertical; background: #FFFFFF">{{ s.price }}</textarea><span style="font-size: 13px; color: #4B524D">In your own words, up to 300 characters. Shippers see it as you write it.</span></label>
+</div>
+</sc-for>
+<button type="submit" name="addService" value="1" style="align-self: flex-start; height: 44px; padding: 0 16px; border: 2px dashed #111511; border-radius: 6px; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">+ Add another service</button>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px; border-radius: 8px; background: #111511; color: #FFFFFF">
+<button type="submit" style="flex: 1 1 240px; max-width: 360px; height: 56px; border: 0; border-radius: 6px; background: #FFC72C; color: #111511; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Save company</button>
+<span style="flex: 1 1 240px; font-size: 14px; color: #DCEBE2">Saving replaces what is on file. Changes go live after our check.</span>
+</div>
+</form>
+</sc-if>
+
+</main>
+
+<footer style="background: #111511; color: #FFFFFF; border-top: 1px solid #2C332E">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 4%, 24px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">CargoLin<span style="color: #FFC72C">Q</span></span>
+<span style="font-size: 14px; color: #B8C2BB">© 2026 CargoLinQ</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["form","visitor","locked"],"default":"form","section":"Screen state"},"result":{"editor":"enum","options":["none","saved-new","saved","error-field","error-reference"],"default":"none","section":"Screen state"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const view = this.props.view ?? 'form';
+    const result = this.props.result ?? 'none';
+    const allRegions = ['Ahafo', 'Ashanti', 'Bono', 'Bono East', 'Central', 'Eastern', 'Greater Accra', 'North East', 'Northern', 'Oti', 'Savannah', 'Upper East', 'Upper West', 'Volta', 'Western', 'Western North'];
+    const cargoAll = ['Drugs', 'Food', 'Tyres', 'General'];
+    const v = [
+      { type: 'Truck', kg: 7000, vol: 32, cold: true },
+      { type: 'Van', kg: 1500, vol: 8, cold: true },
+      { type: '', kg: '', vol: '', cold: false }
+    ];
+    const s = [
+      { cargo: ['Food', 'Drugs'], regions: ['Ashanti', 'Bono', 'Ahafo', 'Greater Accra'], price: 'From GHS 1,200 per trip inside Ashanti. Refrigerated loads add 20%.' },
+      { cargo: [], regions: [], price: '' }
+    ];
+    const errField = result === 'error-field';
+    return {
+      isForm: view === 'form', isVisitor: view === 'visitor', isLocked: view === 'locked',
+      signedIn: view !== 'visitor',
+      savedNew: result === 'saved-new', saved: result === 'saved', errField, errRef: result === 'error-reference',
+      phoneBorder: errField ? '2px solid #B42318' : '2px solid #D5DDD8',
+      phoneValue: errField ? '+233 24 412 3456\n0201187' : '+233 24 412 3456\n+233 20 118 7702',
+      vehicles: v.map((x, i) => ({ ...x, n: i + 1, isTruck: x.type === 'Truck', isVan: x.type === 'Van', isPickup: x.type === 'Pickup', isMotorbike: x.type === 'Motorbike' })),
+      services: s.map((x, i) => ({
+        n: i + 1, price: x.price,
+        regionSummary: x.regions.length ? x.regions.length + ' chosen' : 'none chosen',
+        cargo: cargoAll.map((c) => ({ label: c, on: x.cargo.includes(c) })),
+        regions: allRegions.map((r) => ({ label: r, on: x.regions.includes(r) }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

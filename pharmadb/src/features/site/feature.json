@@ -1,0 +1,18 @@
+{
+  "name": "site",
+  "module": "siteFeature",
+  "routes": [
+    {
+      "stub": "src/app/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nexport { LandingPage as default } from \"../features/site/page.tsx\";"
+    },
+    {
+      "stub": "src/app/services/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { ServicesPage, servicesMetadata } from \"../../features/site/page.tsx\";\n\nexport const metadata = servicesMetadata;\nexport default ServicesPage;"
+    },
+    {
+      "stub": "src/app/docs/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { DocsPage, docsMetadata } from \"../../features/site/page.tsx\";\n\nexport const metadata = docsMetadata;\nexport default function Page() {\n  return <DocsPage />;\n}"
+    }
+  ]
+}

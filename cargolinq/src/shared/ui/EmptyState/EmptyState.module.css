@@ -1,0 +1,19 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 24px;
+  border: 2px dashed #a9b2ac;
+  border-radius: var(--r-card);
+  color: var(--black);
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.text {
+  color: var(--text);
+}

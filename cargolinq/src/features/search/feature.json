@@ -1,0 +1,22 @@
+{
+  "name": "search",
+  "module": "searchFeature",
+  "routes": [
+    {
+      "stub": "src/app/api/v1/search/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { searchEndpoint } from \"../../../../features/search/index.ts\";\nimport { handleApi } from \"../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, searchEndpoint);"
+    },
+    {
+      "stub": "src/app/api/v1/search/ai/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { aiEndpoint } from \"../../../../../features/search/index.ts\";\nimport { handleApi } from \"../../../../api.ts\";\n\nexport const POST = (request: Request) => handleApi(request, aiEndpoint);"
+    },
+    {
+      "stub": "src/app/search/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { SearchPage } from \"../../features/search/page.tsx\";\nimport { currentPrincipal } from \"../session.ts\";\n\nexport default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {\n  return SearchPage({ principal: await currentPrincipal(), params: await searchParams });\n}"
+    },
+    {
+      "stub": "src/app/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { HomePage } from \"../features/search/page.tsx\";\nimport { currentPrincipal } from \"./session.ts\";\n\nexport default async function Page() {\n  return HomePage({ principal: await currentPrincipal() });\n}"
+    }
+  ]
+}

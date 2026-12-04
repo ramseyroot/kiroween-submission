@@ -1,0 +1,127 @@
+.band {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  padding: 20px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--panel);
+}
+
+.bandText {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.code {
+  flex: 1 1 420px;
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border-radius: var(--r-card);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.key {
+  color: var(--yellow);
+}
+
+.routes {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+}
+
+.routeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.method {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--r-badge);
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.open,
+.needsKey {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-badge);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.open {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.needsKey {
+  border: 1.5px solid var(--black);
+}

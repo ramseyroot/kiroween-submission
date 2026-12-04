@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "name": "db.user.find",
+      "class": "db",
+      "feature": "demo",
+      "file": "src/features/demo/steps/db/user.find.ts",
+      "input": "UserId",
+      "output": "User",
+      "permissions": {
+        "reads": [
+          "users"
+        ],
+        "writes": [],
+        "storage": []
+      },
+      "errors": [
+        "network"
+      ],
+      "usedBy": []
+    }
+  ],
+  "strips": []
+}

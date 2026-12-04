@@ -1,0 +1,138 @@
+/*
+ * CargoLinQ tokens and base rules, from docs/design/HANDOFF.md ("Tokens").
+ * Imported in two places only: src/app/layout.tsx and .storybook/preview.ts.
+ * Everything else is scoped in each component's CSS Module.
+ */
+
+:root {
+  --black: #111511;
+  --yellow: #ffc72c;
+  --green: #0b5d3b;
+  --green-tint: #dcebe2;
+  --red: #b42318;
+  --red-tint: #fdecea;
+  --panel: #f1f4f2;
+  --border: #d5ddd8;
+  --text: #2c332e;
+  --muted: #4b524d;
+  --price-tint: #fff4d1;
+  --white: #ffffff;
+
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --r-badge: 4px;
+  --r-field: 6px;
+  --r-card: 8px;
+  --bw: 2px;
+
+  --touch: 44px;
+  --field: 48px;
+  --main: 54px;
+  --header: 56px;
+
+  --container: 1280px;
+  --gutter: clamp(16px, 4%, 24px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--black);
+  background: var(--white);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--green);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 24px) var(--gutter) 48px;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.rail {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.content {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

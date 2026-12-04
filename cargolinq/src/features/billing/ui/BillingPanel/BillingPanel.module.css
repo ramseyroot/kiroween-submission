@@ -1,0 +1,154 @@
+.panel {
+  display: grid;
+  gap: 20px;
+}
+
+.skeleton {
+  height: 380px;
+  border-radius: var(--r-card);
+  background: var(--panel);
+}
+
+.short {
+  height: 110px;
+}
+
+.yours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--r-card);
+  background: var(--black);
+  color: var(--white);
+}
+
+.yoursText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yoursLabel {
+  font-size: 14px;
+  color: #b8c2bb;
+}
+
+.yoursName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.planName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--r-badge);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.active {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.cancelled {
+  border: 1.5px dashed var(--white);
+  color: var(--white);
+}
+
+.yoursLine {
+  font-size: 15px;
+  color: var(--green-tint);
+}
+
+.cancel {
+  min-height: var(--field);
+  padding: 0 18px;
+  border: 2px solid var(--white);
+  border-radius: var(--r-field);
+  background: transparent;
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: #2c332e;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+}
+
+.choose {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.switch {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--black);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.switch:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}

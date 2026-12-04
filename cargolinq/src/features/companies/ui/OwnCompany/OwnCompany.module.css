@@ -1,0 +1,30 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bone {
+  border-radius: var(--r-card);
+  background: #eef2ef;
+}
+
+.locked {
+  padding: 20px;
+  border: var(--bw) dashed var(--border);
+  border-radius: var(--r-card);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.visitor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 20px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  font-weight: 600;
+}

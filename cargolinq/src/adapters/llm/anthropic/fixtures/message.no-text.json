@@ -1,0 +1,1 @@
+{"id":"msg_test_2","type":"message","role":"assistant","model":"claude-test-model","content":[],"stop_reason":"end_turn","usage":{"input_tokens":5,"output_tokens":0}}

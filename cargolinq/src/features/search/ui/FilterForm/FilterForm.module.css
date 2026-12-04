@@ -1,0 +1,209 @@
+.rail {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+
+.summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summaryTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.summaryLine {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-badge);
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rail[open] .edit svg {
+  transform: rotate(180deg);
+}
+
+/* Wide screens: the rail always shows its form, so the fold is only for phones. */
+@media (min-width: 900px) {
+  .rail::details-content {
+    content-visibility: visible;
+    display: block;
+    block-size: auto;
+  }
+
+  .rail > .summary {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .edit {
+    display: none;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 14px 16px;
+  border-top: 1px solid #e1e7e3;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 12px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.update,
+.find {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.update:hover,
+.find:hover {
+  background: #ffbb00;
+}
+
+.clear {
+  align-self: center;
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home .legend {
+  padding: 0 0 8px;
+  font-size: 17px;
+}
+
+.bigTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.bigTile {
+  position: relative;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.bigTile input {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+
+.bigTile:has(input:checked) {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.bigTile:has(input:checked) input {
+  accent-color: var(--yellow);
+}
+
+.bigTile:has(input:focus-visible) {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+.homeFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 14px;
+}
+
+.homeFields > :last-child {
+  grid-column: 1 / -1;
+}
+
+.find {
+  width: 100%;
+  min-height: 56px;
+  font-size: 22px;
+}
+
+.railTiles {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(min(110px, 100%), 1fr));
+}

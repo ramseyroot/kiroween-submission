@@ -1,0 +1,56 @@
+{
+  "name": "skeleton-crew",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "Ramsey Selase Gborgla",
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "conformance": "node scripts/conformance/cli.ts",
+    "check": "node scripts/conformance/check.ts",
+    "test:conformance": "node --test \"scripts/conformance/test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "worktree": "node scripts/conformance/worktree.ts",
+    "test": "node --test \"src/**/*.test.ts\" \"tests/**/*.test.ts\"",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 APP_ENV=local next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start",
+    "start:local": "NEXT_TELEMETRY_DISABLED=1 APP_ENV=local next start",
+    "feature": "node scripts/conformance/feature.ts",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "scrape": "node scripts/scrape.ts",
+    "scrape:ghana": "node scripts/scrape-ghana.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.8",
+    "@storybook/nextjs-vite": "^10.6.8",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "1.0.0-rc.7",
+    "storybook": "^10.6.8",
+    "ts-api": "npm:typescript@6.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "@vinext/cloudflare": "^1.5.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.7",
+    "zod": "^4.6.7"
+  }
+}

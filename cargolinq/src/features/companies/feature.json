@@ -1,0 +1,26 @@
+{
+  "name": "companies",
+  "module": "companiesFeature",
+  "routes": [
+    {
+      "stub": "src/app/api/v1/companies/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { listEndpoint } from \"../../../../features/companies/index.ts\";\nimport { handleApi } from \"../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, listEndpoint);"
+    },
+    {
+      "stub": "src/app/api/v1/companies/[id]/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { getEndpoint } from \"../../../../../features/companies/index.ts\";\nimport { handleApi } from \"../../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, getEndpoint);"
+    },
+    {
+      "stub": "src/app/companies/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { CompaniesPage } from \"../../features/companies/page.tsx\";\n\nexport default async function Page({ searchParams }: { searchParams: Promise<{ cursor?: string }> }) {\n  const { cursor } = await searchParams;\n  return CompaniesPage({ cursor: cursor ?? null });\n}"
+    },
+    {
+      "stub": "src/app/companies/[id]/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { CompanyPage } from \"../../../features/companies/page.tsx\";\n\nexport default async function Page({ params }: { params: Promise<{ id: string }> }) {\n  const { id } = await params;\n  return CompanyPage({ id });\n}"
+    },
+    {
+      "stub": "src/app/company/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { MyCompanyPage } from \"../../features/companies/page.tsx\";\nimport { currentPrincipal } from \"../session.ts\";\n\nexport default async function Page() {\n  return MyCompanyPage({ principal: await currentPrincipal() });\n}"
+    }
+  ]
+}

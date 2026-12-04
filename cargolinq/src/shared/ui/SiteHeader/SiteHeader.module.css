@@ -1,0 +1,154 @@
+.header {
+  background: var(--green);
+  color: var(--white);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 28px;
+}
+
+.home {
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* Wide row: the basis is negative, so the nav shares the row and leaves room for the actions on the right.
+   Narrow row (under 760px): the basis is huge, so the nav wraps to its own scrolling row under the logo. */
+.nav {
+  flex: 1 1 calc((760px - 100%) * 999);
+  min-width: 0;
+  display: flex;
+  overflow-x: auto;
+  padding-right: clamp(0px, calc((100% - 760px) * 999), 250px);
+  scrollbar-width: thin;
+}
+
+.navLink {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  text-decoration: underline;
+}
+
+.navLink[aria-current="page"] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--yellow);
+}
+
+.actions {
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.key {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: var(--r-badge);
+  background: var(--yellow);
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.menu {
+  position: relative;
+}
+
+.avatar {
+  list-style: none;
+  width: var(--touch);
+  height: var(--touch);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  cursor: pointer;
+}
+
+.avatar::-webkit-details-marker {
+  display: none;
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 10;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: 0 8px 24px rgb(17 21 17 / 0.16);
+}
+
+.panel a,
+.panel button {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  color: var(--black);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.panel a:hover,
+.panel button:hover {
+  background: var(--panel);
+}
+
+.panel form {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,52 @@
+# The Ghana FDA scraper (spec ghana-scrape): every hour at :47 and by hand. Small slices: 100 rows a page, a 5 second
+# pause, one page per job. It writes to the live D1 database over the D1 HTTP API. Secrets: CF_ACCOUNT_ID,
+# CF_D1_DATABASE_ID, CF_D1_TOKEN (a token limited to D1 edit), the same three as the NAFDAC scraper.
+# The certificate check is skipped for verifypermit.fdaghana.gov.gh only (its certificate has expired). The
+# `scraper-ghana` profile reaches no other register.
+# Runs on the default branch only (GitHub runs scheduled workflows from there).
+# It shares the concurrency group `scrape` with the NAFDAC workflow, so the two never write at the same time.
+name: scrape-ghana
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Jobs to run (comma list of fill,newItems,recheck)"
+        default: "fill,newItems,recheck"
+      max_pages:
+        description: "Pages per job (empty for no cap)"
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  ghana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run the Ghana scraper
+        run: pnpm scrape:ghana
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          CF_D1_TOKEN: ${{ secrets.CF_D1_TOKEN }}
+          SITE_URL: https://nafdac-fda-api.kampuscrave.workers.dev
+          SCRAPE_JOBS: ${{ github.event.inputs.jobs || 'fill,newItems,recheck' }}
+          SCRAPE_MAX_PAGES: ${{ github.event.inputs.max_pages || '1' }}
+          SCRAPE_PAGE_SIZE: "100"
+          SCRAPE_PAUSE_MS: "5000"
+          SCRAPE_WRITE_BUDGET: "40000"

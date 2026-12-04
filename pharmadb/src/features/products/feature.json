@@ -1,0 +1,30 @@
+{
+  "name": "products",
+  "module": "productsFeature",
+  "routes": [
+    {
+      "stub": "src/app/api/v1/products/[country]/[regNo]/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { lookupEndpoint } from \"../../../../../../features/products/index.ts\";\nimport { handleApi } from \"../../../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, lookupEndpoint);"
+    },
+    {
+      "stub": "src/app/api/v1/search/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { searchEndpoint } from \"../../../../features/products/index.ts\";\nimport { handleApi } from \"../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, searchEndpoint);"
+    },
+    {
+      "stub": "src/app/api/v1/public/search/route.ts",
+      "content": "// Route stub: the route lives in its feature. Delete this file when the feature is removed.\nimport { publicSearchEndpoint } from \"../../../../../features/products/index.ts\";\nimport { handleApi } from \"../../../../api.ts\";\n\nexport const GET = (request: Request) => handleApi(request, publicSearchEndpoint);"
+    },
+    {
+      "stub": "src/app/check/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nexport { default, checkMetadata as metadata } from \"../../features/products/page.tsx\";"
+    },
+    {
+      "stub": "src/app/ng/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { NigeriaPage, nigeriaMetadata } from \"../../features/products/page.tsx\";\n\nexport const metadata = nigeriaMetadata;\nexport default NigeriaPage;"
+    },
+    {
+      "stub": "src/app/gh/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nimport { GhanaPage, ghanaMetadata } from \"../../features/products/page.tsx\";\n\nexport const metadata = ghanaMetadata;\nexport default GhanaPage;"
+    }
+  ]
+}

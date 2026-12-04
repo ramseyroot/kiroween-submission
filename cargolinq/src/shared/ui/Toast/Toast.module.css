@@ -1,0 +1,36 @@
+.toast {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: var(--r-card);
+  border: var(--bw) solid var(--red);
+  background: var(--red-tint);
+  color: #7a1a12;
+  overflow-wrap: anywhere;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.message {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reference {
+  font-size: 14px;
+}
+
+.reference code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: var(--r-badge);
+  background: var(--white);
+  color: var(--black);
+}

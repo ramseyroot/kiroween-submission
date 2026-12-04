@@ -1,0 +1,116 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: var(--bw) solid var(--border);
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+  min-height: 100%;
+}
+
+.card:hover {
+  border-color: var(--black);
+}
+
+.dashed {
+  border: var(--bw) dashed #8a928c;
+}
+
+.bar {
+  height: 6px;
+  background: transparent;
+}
+
+.barVerified {
+  background: var(--green);
+}
+
+.barPending {
+  background: var(--yellow);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.place {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-badge);
+  background: var(--panel);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vehicles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.unknown {
+  padding: 10px 12px;
+  border-radius: var(--r-field);
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.unknown strong {
+  color: var(--black);
+}
+
+.cta {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--green);
+}

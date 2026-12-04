@@ -1,0 +1,41 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+}
+
+.skeleton {
+  height: 196px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: var(--bw) solid #e1e7e3;
+  border-radius: var(--r-card);
+}
+
+.bone {
+  border-radius: var(--r-badge);
+  background: #eef2ef;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: var(--bw) solid #e1e7e3;
+}
+
+.count {
+  font-size: 15px;
+  color: var(--muted);
+}

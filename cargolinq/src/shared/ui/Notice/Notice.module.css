@@ -1,0 +1,51 @@
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--r-field);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.notice svg {
+  margin-top: 1px;
+}
+
+.body {
+  min-width: 0;
+}
+
+.success,
+.info {
+  background: var(--green-tint);
+  color: #0b3d27;
+}
+
+.success {
+  font-weight: 700;
+}
+
+.warn {
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+}
+
+.off {
+  background: var(--white);
+  border: 2px dashed #8a928c;
+  color: var(--black);
+  font-weight: 700;
+}
+
+.plain {
+  background: var(--white);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.plain a {
+  font-weight: 700;
+}

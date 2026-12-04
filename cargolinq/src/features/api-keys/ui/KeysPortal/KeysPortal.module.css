@@ -1,0 +1,269 @@
+.portal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.newKey {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--r-card);
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.newHead {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.newHead svg {
+  flex: none;
+}
+
+.newTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.copyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.keyField {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.keyLabel {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.keyValue {
+  height: 52px;
+  min-width: 0;
+  padding: 0 14px;
+  border: var(--bw) solid var(--black);
+  border-radius: var(--r-field);
+  background: var(--white);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 15px;
+  color: var(--black);
+}
+
+.copy {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copyFailed {
+  font-weight: 600;
+}
+
+.hide {
+  align-self: flex-start;
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--black);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.create {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+}
+
+.createTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.days {
+  display: flex;
+  height: var(--field);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  overflow: hidden;
+}
+
+.days input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.days span {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--panel);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.submit {
+  height: 52px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.keys {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 14px 16px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+
+.keyOff {
+  border-color: #eef2ef;
+  background: #f7f9f8;
+}
+
+.keyName {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.prefix {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.dates {
+  flex: 2 1 300px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.dates dt {
+  color: var(--muted);
+}
+
+.dates dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+.bone {
+  height: 76px;
+  border-radius: var(--r-card);
+  background: #eef2ef;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}

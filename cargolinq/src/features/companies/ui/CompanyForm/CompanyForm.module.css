@@ -1,0 +1,239 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intro {
+  max-width: 46em;
+  color: var(--text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.pair > .box {
+  flex: 1 1 360px;
+}
+
+.box {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legend {
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  border-radius: var(--r-badge);
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 18px;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.two {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.vehicle {
+  display: grid;
+  gap: 10px 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  align-items: end;
+  padding: 12px;
+  border-radius: var(--r-field);
+  background: var(--panel);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--field);
+  padding: 0 12px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.check input,
+.chip input,
+.region input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--black);
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-field);
+  background: var(--panel);
+}
+
+.serviceTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupLabel {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--black);
+}
+
+.regions {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--white);
+}
+
+.regionsSummary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--field);
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.regionsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.regions[open] .regionsSummary svg {
+  transform: rotate(180deg);
+}
+
+.regionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 10px;
+  padding: 4px 12px 12px;
+}
+
+.region {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.saveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px;
+  border-radius: var(--r-card);
+  background: var(--black);
+  color: var(--white);
+}
+
+.save {
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.save:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.saveNote {
+  flex: 1 1 240px;
+  font-size: 14px;
+  color: var(--green-tint);
+}

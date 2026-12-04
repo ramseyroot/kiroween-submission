@@ -1,0 +1,105 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.caps {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plain {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.help {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.error {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--field);
+  padding: 0 12px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  font-size: 16px;
+}
+
+textarea.control {
+  padding: 10px 12px;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.control:hover {
+  border-color: #a9b2ac;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.control:disabled {
+  background: var(--panel);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+  gap: 6px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--field);
+  padding: 0 10px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-field);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tile input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+
+.tile:has(input:checked) {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.tile:has(input:checked) input {
+  accent-color: var(--yellow);
+}
+
+.tile:has(input:focus-visible) {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}

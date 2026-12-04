@@ -1,0 +1,14 @@
+{
+  "name": "site",
+  "module": "siteFeature",
+  "routes": [
+    {
+      "stub": "src/app/services/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nexport { ServicesPage as default } from \"../../features/site/page.tsx\";"
+    },
+    {
+      "stub": "src/app/developers/page.tsx",
+      "content": "// Route stub: the page lives in its feature. Delete this file when the feature is removed.\nexport { DevelopersPage as default } from \"../../features/site/page.tsx\";"
+    }
+  ]
+}

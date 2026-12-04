@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CargoLinQ — Pricing and billing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Barlow', system-ui, sans-serif; color: #111511; background: #FFFFFF; font-size: 16px; line-height: 1.5">
+
+<header style="background: #0B5D3B; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 4%, 24px); box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px">
+<a href="Signage.dc.html" style="height: 56px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#FFC72C"/><rect x="12" y="28" width="47" height="33" fill="#111511"/><path d="M61 37H74L85 49V61H61Z" fill="#111511"/><circle cx="27" cy="66" r="12.5" fill="#FFC72C"/><circle cx="27" cy="66" r="10" fill="#111511"/><circle cx="72" cy="66" r="13" fill="#FFC72C"/><circle cx="72" cy="66" r="8" fill="none" stroke="#111511" stroke-width="6"/><path d="M77.8 71.8 85 79" stroke="#111511" stroke-width="6" stroke-linecap="square"/></svg>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 0.01em; text-transform: uppercase">CargoLin<span style="color: #FFC72C">Q</span></span>
+</a>
+<nav aria-label="Main" style="flex: 1 1 calc((760px - 100%) * 999); min-width: 0; display: flex; overflow-x: auto; padding-right: clamp(0px, calc((100% - 760px) * 999), 250px); box-sizing: border-box">
+<a href="Search.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Search</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Services</a>
+<a href="Pricing.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: {{ pricingWeight }}; font-size: 15px; white-space: nowrap; box-shadow: {{ pricingLine }}">Pricing</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Developers</a>
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">List your company</a>
+</nav>
+<div style="position: absolute; top: 0; right: clamp(16px, 4%, 24px); height: 56px; display: flex; align-items: center; gap: 8px">
+<sc-if value="{{ isPricing }}" hint-placeholder-val="{{ true }}">
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Sign in</a>
+<a href="Keys.dc.html" style="height: 40px; display: flex; align-items: center; padding: 0 14px; background: #FFC72C; color: #111511; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 4px; white-space: nowrap">API key</a>
+</sc-if>
+<sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}"><a href="#" aria-label="Your account" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; color: #0B5D3B; text-decoration: none; font-weight: 700; font-size: 15px">AK</a></sc-if>
+</div>
+</div>
+</header>
+
+<sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F1F4F2; border-bottom: 1px solid #D5DDD8">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 16px clamp(16px, 4%, 24px) 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #4B524D">Your account</p>
+<nav aria-label="Account" style="display: flex; overflow-x: auto; gap: 4px; margin: 0 -4px">
+<a href="Keys.dc.html" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">API keys</a>
+<a href="#" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">Usage</a>
+<a href="#" aria-current="page" style="height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 6px 6px 0 0; background: #FFFFFF; color: #111511; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: inset 0 3px 0 #111511">Billing</a>
+<a href="CompanyForm.dc.html" style="height: 48px; display: flex; align-items: center; padding: 0 14px; color: #2C332E; font-weight: 600; text-decoration: none; white-space: nowrap">Your company</a>
+</nav>
+</div>
+</div>
+</sc-if>
+
+<main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 4%, 24px) 40px; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{ isPricing }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(38px, calc(2.5vw + 24px), 60px); line-height: 0.95; text-transform: uppercase">Pricing</h1>
+<p style="margin: 0; font-size: 18px; color: #2C332E; max-width: 40em">Searching for carriers costs nothing. The API is free to start, and paid plans raise your limits.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(32px, calc(1.5vw + 24px), 44px); line-height: 1; text-transform: uppercase">Billing</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; border-radius: 8px; background: #111511; color: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #B8C2BB">Your plan</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase">Standard</span><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 4px; background: #FFC72C; color: #111511; font-size: 13px; font-weight: 700; text-transform: uppercase">{{ statusLabel }}</span></span>
+<span style="font-size: 15px; color: #DCEBE2">GHS [PRICE] a month · [N] calls a minute · [N] calls a month</span>
+</div>
+<form action="/billing/cancel" method="post" style="margin: 0"><button type="submit" style="height: 48px; padding: 0 18px; border: 2px solid #FFFFFF; border-radius: 6px; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Cancel subscription</button></form>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPricing }}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; text-transform: uppercase">On the website</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 8px; background: #F1F4F2"><span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 17px">Search carriers</span><span style="font-size: 14px; color: #4B524D">No sign-in</span></span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; color: #0B5D3B">Free</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 8px; background: #F1F4F2"><span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 17px">AI cargo search</span><span style="font-size: 14px; color: #4B524D">Sign in · daily limit</span></span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; color: #0B5D3B">Free</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 8px; background: #F1F4F2"><span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 17px">List your company</span><span style="font-size: 14px; color: #4B524D">Sign in</span></span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; color: #0B5D3B">Free</span></div>
+</div>
+</section>
+</sc-if>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; text-transform: uppercase">{{ plansTitle }}</h2>
+<span style="font-size: 15px; color: #4B524D">Prices in Ghana cedis, billed monthly</span>
+</div>
+
+<sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 8px; border: {{ p.border }}; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px">
+<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1; text-transform: uppercase">{{ p.name }}</h3>
+<sc-if value="{{ p.current }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 4px; background: #0B5D3B; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Current plan</span></sc-if>
+</div>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 18px; font-weight: 700">GHS</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; line-height: 1">{{ p.price }}</span><span style="font-size: 15px; color: #4B524D">/ month</span></p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 10px 12px; border-radius: 6px; background: #F1F4F2"><span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1">{{ p.perMinute }}</span><span style="font-size: 13px; color: #2C332E">calls a minute</span></div>
+<div style="padding: 10px 12px; border-radius: 6px; background: #F1F4F2"><span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1">{{ p.perMonth }}</span><span style="font-size: 13px; color: #2C332E">calls a month</span></div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ p.features }}" as="f" hint-placeholder-count="3"><li style="display: flex; gap: 8px; align-items: flex-start; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5D3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5 10 17 19 7"/></svg>{{ f }}</li></sc-for>
+</ul>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{ p.showLink }}" hint-placeholder-val="{{ true }}"><a href="{{ p.href }}" style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: {{ p.ctaBg }}; color: {{ p.ctaFg }}; font-weight: 700; font-size: 16px; text-decoration: none">{{ p.cta }}</a></sc-if>
+<sc-if value="{{ p.showSwitch }}" hint-placeholder-val="{{ false }}"><form action="/billing/choose" method="post" style="margin: 0; display: flex; flex-direction: column; gap: 6px"><input type="hidden" name="planId" value="{{ p.id }}"><button type="submit" style="height: 52px; border: 0; border-radius: 6px; background: #111511; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{ p.cta }}</button><span style="font-size: 13px; color: #4B524D; text-align: center">You pay on our payment page.</span></form></sc-if>
+<sc-if value="{{ p.current }}" hint-placeholder-val="{{ false }}"><span style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 2px dashed #A9B2AC; color: #2C332E; font-weight: 700; box-sizing: border-box">You are on this plan</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Loading plans" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px">
+<div style="height: 380px; border-radius: 8px; background: #F1F4F2"></div><div style="height: 380px; border-radius: 8px; background: #F1F4F2"></div><div style="height: 380px; border-radius: 8px; background: #F1F4F2"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 8px; background: #FDECEA; border: 2px solid #B42318; color: #7A1A12">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 16px; font-weight: 600">Something went wrong on our side. Please try again.</p><p style="margin: 0; font-size: 14px">Reference: <code style="font-family: ui-monospace, Menlo, monospace; background: #FFFFFF; padding: 2px 6px; border-radius: 4px; color: #111511">[REFERENCE_CODE]</code></p></div>
+</div>
+</sc-if>
+</section>
+
+</main>
+
+<footer style="background: #111511; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 4%, 24px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">CargoLin<span style="color: #FFC72C">Q</span></span>
+<span style="font-size: 14px; color: #B8C2BB">© 2026 CargoLinQ</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["pricing","billing"],"default":"pricing","section":"Screen state"},"state":{"editor":"enum","options":["ready","loading","error"],"default":"ready","section":"Screen state"},"status":{"editor":"enum","options":["Active","Past due","Cancelled"],"default":"Active","section":"Screen state"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'pricing';
+    const state = this.props.state ?? 'ready';
+    const billing = mode === 'billing';
+    const raw = [
+      { id: 'free', name: 'Free', price: '0', perMinute: '[N]', perMonth: '[N]', features: ['Search and company endpoints', 'Usage by endpoint', 'Create and rotate keys'] },
+      { id: 'standard', name: 'Standard', price: '[PRICE]', perMinute: '[N]', perMonth: '[N]', features: ['Everything in Free', 'Higher limits'] },
+      { id: 'business', name: 'Business', price: '[PRICE]', perMinute: '[N]', perMonth: '[N]', features: ['Everything in Standard', 'Highest limits'] }
+    ];
+    const plans = raw.map((p) => {
+      const current = billing && p.id === 'standard';
+      const isFree = p.id === 'free';
+      return {
+        ...p, current,
+        border: current ? '3px solid #0B5D3B' : '2px solid #D5DDD8',
+        showLink: !billing,
+        showSwitch: billing && !current,
+        href: isFree ? 'Keys.dc.html' : '#',
+        cta: billing ? (isFree ? 'Switch to Free' : 'Switch to ' + p.name) : (isFree ? 'Get a free key' : 'Choose ' + p.name),
+        ctaBg: isFree ? '#FFC72C' : '#111511',
+        ctaFg: isFree ? '#111511' : '#FFFFFF'
+      };
+    });
+    return {
+      plans,
+      isPricing: !billing, isBilling: billing,
+      plansTitle: billing ? 'Change plan' : 'API plans',
+      statusLabel: this.props.status ?? 'Active',
+      pricingWeight: billing ? 600 : 700,
+      pricingLine: billing ? 'none' : 'inset 0 -3px 0 #FFC72C',
+      isReady: state === 'ready', isLoading: state === 'loading', isError: state === 'error'
+    };
+  }
+}
+</script>
+</body>
+</html>

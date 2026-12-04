@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/features/demo/steps/db/a.ts",
+    "line": 1
+  },
+  {
+    "file": "src/features/demo/steps/db/b.ts",
+    "line": 1
+  },
+  {
+    "file": "src/features/demo/strips/x.strip.ts",
+    "line": 1
+  },
+  {
+    "file": "src/features/demo/strips/y.strip.ts",
+    "line": 1
+  }
+]
