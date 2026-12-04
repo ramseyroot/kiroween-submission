@@ -85,7 +85,7 @@ The rules ask about each of these.
 
 ## 4. Video script (under 3 minutes)
 
-Record the real sites and the real terminal. Use no copyrighted music and show no logos other than your own, Kiro's and the regulators' registers that the app searches.
+Record the real sites and the real terminal. Step-by-step recording, upload and Devpost form steps: [`VIDEO.md`](VIDEO.md). Use no copyrighted music and show no logos other than your own, Kiro's and the regulators' registers that the app searches.
 
 | Time | On screen | Say |
 |---|---|---|
