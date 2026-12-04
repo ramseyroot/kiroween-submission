@@ -29,7 +29,7 @@ for (const database of DATABASE_KINDS) {
     assert.equal(rows.ok && rows.value.length, 1);
     if (rows.ok) {
       assert.equal(rows.value[0]!.kind, "ai");
-      assert.equal(rows.value[0]!.filters, '{"cargo":null,"vehicle":null,"minKg":null,"region":"Volta"}');
+      assert.equal(rows.value[0]!.filters, '{"name":null,"cargo":null,"vehicle":null,"minKg":null,"region":"Volta"}');
       assert.deepEqual([rows.value[0]!.inputTokens, rows.value[0]!.outputTokens], [40, 11]);
     }
   });

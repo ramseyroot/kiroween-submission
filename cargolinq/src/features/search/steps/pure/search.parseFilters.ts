@@ -1,7 +1,7 @@
 import { err, makeError } from "../../../../lib/result.ts";
 import { defineStep } from "../../../../lib/step.ts";
 import { RunInputSchema } from "../../carriers.ts";
-import { CARGO_TYPES, CheckedQuerySchema, REGIONS, VEHICLE_TYPES } from "../../domain.ts";
+import { CARGO_TYPES, CheckedQuerySchema, MAX_NAME, REGIONS, VEHICLE_TYPES } from "../../domain.ts";
 
 const empty = (value: string | null): boolean => value === null || value.trim() === "";
 
@@ -27,6 +27,8 @@ export const parseSearchFilters = defineStep({
   permissions: { reads: [], writes: [], storage: [] },
   errors: ["validation"],
   run: (input, ctx) => {
+    const name = empty(input.name) ? null : input.name!.trim();
+    if (name !== null && name.length > MAX_NAME) return refuse(ctx.stripId, "name", "company name");
     const cargo = oneOf(CARGO_TYPES, input.cargo);
     if (cargo === "bad") return refuse(ctx.stripId, "cargo", "cargo type");
     const vehicle = oneOf(VEHICLE_TYPES, input.vehicle);
@@ -39,6 +41,6 @@ export const parseSearchFilters = defineStep({
       if (!/^\d{1,7}$/.test(text) || Number(text) < 1 || Number(text) > 1_000_000) return refuse(ctx.stripId, "minKg", "capacity");
       minKg = Number(text);
     }
-    return { accountId: input.accountId, filters: { cargo, vehicle, minKg, region }, cursor: empty(input.cursor) ? null : input.cursor, limit: input.limit };
+    return { accountId: input.accountId, filters: { name, cargo, vehicle, minKg, region }, cursor: empty(input.cursor) ? null : input.cursor, limit: input.limit };
   },
 });

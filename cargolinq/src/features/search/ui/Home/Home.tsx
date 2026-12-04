@@ -7,7 +7,7 @@ import type { SearchResult } from "../../domain.ts";
 import { FilterForm } from "../FilterForm/FilterForm.tsx";
 import styles from "./Home.module.css";
 
-const NO_VALUES = { cargo: null, vehicle: null, minKg: null, region: null };
+const NO_VALUES = { name: null, cargo: null, vehicle: null, minKg: null, region: null };
 
 /**
  * The front page. `examples` is a view state made from a `search.run` with no filters; the section shows only when it

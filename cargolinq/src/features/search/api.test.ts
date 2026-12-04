@@ -49,7 +49,7 @@ matrix("the search is public, and filters narrow the list", async (database) => 
     assert.equal(all.data.total, 4);
     const some = (await (await handle(get("?cargo=drugs&region=Central"), searchEndpoint)).json()) as Body;
     assert.deepEqual(some.data.items.map((c) => c.name), ["Medi Route", "Cape Coast Carriers"]);
-    assert.deepEqual(some.data.filters, { cargo: "drugs", vehicle: null, minKg: null, region: "Central" });
+    assert.deepEqual(some.data.filters, { name: null, cargo: "drugs", vehicle: null, minKg: null, region: "Central" });
   } finally {
     cleanup();
   }
@@ -99,7 +99,7 @@ matrix("a signed-in AI search turns a demo phrase into filters, and the same lis
     const ai = (await res.json()) as Body;
     const manual = (await (await handle(get("?cargo=tyres&region=Ashanti"), searchEndpoint)).json()) as Body;
     assert.deepEqual(ai.data.items, manual.data.items);
-    assert.deepEqual(ai.data.filters, { cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
+    assert.deepEqual(ai.data.filters, { name: null, cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
     assert.equal(ai.data.notice, null);
     const rows = await ports.database.read("searches").findBy("accountId", "a1");
     assert.equal(rows.ok && rows.value[0]?.kind, "ai");
@@ -137,14 +137,41 @@ test("search api: the three demo phrases give the three filter sets", async () =
   const { handle, cleanup } = await setup("memory");
   try {
     const cases: Array<[string, Record<string, unknown>]> = [
-      ["tyres to Kumasi", { cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" }],
-      ["medicine to Tamale", { cargo: "drugs", vehicle: null, minKg: null, region: "Northern" }],
-      ["frozen food in Accra", { cargo: "food", vehicle: null, minKg: null, region: "Greater Accra" }],
+      ["tyres to Kumasi", { name: null, cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" }],
+      ["medicine to Tamale", { name: null, cargo: "drugs", vehicle: null, minKg: null, region: "Northern" }],
+      ["frozen food in Accra", { name: null, cargo: "food", vehicle: null, minKg: null, region: "Greater Accra" }],
     ];
     for (const [text, filters] of cases) {
       const body = (await (await handle(post(JSON.stringify({ text })), aiEndpoint)).json()) as Body;
       assert.deepEqual(body.data.filters, filters, text);
     }
+  } finally {
+    cleanup();
+  }
+});
+
+matrix("the name filter narrows the list, ignores letter case and returns the name in the filters", async (database) => {
+  const { handle, cleanup } = await setup(database);
+  try {
+    const found = (await (await handle(get("?name=medi%20ROUTE"), searchEndpoint)).json()) as Body;
+    assert.deepEqual(found.data.items.map((c) => c.name), ["Medi Route"]);
+    assert.equal(found.data.filters.name, "medi ROUTE");
+    const none = (await (await handle(get("?name=zzzz"), searchEndpoint)).json()) as Body;
+    assert.equal(none.data.total, 0);
+    const narrowed = (await (await handle(get("?name=carriers&cargo=drugs&region=Central"), searchEndpoint)).json()) as Body;
+    assert.deepEqual(narrowed.data.items.map((c) => c.name), ["Cape Coast Carriers"]);
+  } finally {
+    cleanup();
+  }
+});
+
+matrix("a name of 101 characters is refused and the answer does not repeat it", async (database) => {
+  const { handle, cleanup } = await setup(database);
+  try {
+    const typed = "x".repeat(101);
+    const res = await handle(get(`?name=${typed}`), searchEndpoint);
+    assert.equal(res.status, 400);
+    assert.equal((await res.text()).includes(typed), false);
   } finally {
     cleanup();
   }

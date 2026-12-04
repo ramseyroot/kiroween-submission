@@ -2,20 +2,28 @@ import { control, tile } from "../../../../shared/ui/Field/Field.tsx";
 import { Field } from "../../../../shared/ui/Field/Field.tsx";
 import { formatNumber, label } from "../../../../shared/ui/format.ts";
 import { Icon, cargoIcon } from "../../../../shared/ui/Icon/Icon.tsx";
-import { CARGO_TYPES, REGIONS, VEHICLE_TYPES } from "../../domain.ts";
+import { CARGO_TYPES, MAX_NAME, REGIONS, VEHICLE_TYPES } from "../../domain.ts";
 import styles from "./FilterForm.module.css";
 
-export type FilterValues = { cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null };
+export type FilterValues = { name: string | null; cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null };
 
 /** The chosen filters in one line, e.g. "Food · Truck · 2,000 kg+ · Ashanti". */
 export function filterSummary(v: FilterValues): string {
   const kg = v.minKg !== null && /^\d+$/.test(v.minKg) ? `${formatNumber(Number(v.minKg))} kg+` : v.minKg;
-  const parts = [v.cargo ? label(v.cargo) : null, v.vehicle ? label(v.vehicle) : null, kg ? kg : null, v.region];
+  const parts = [v.name ? `Name: ${v.name}` : null, v.cargo ? label(v.cargo) : null, v.vehicle ? label(v.vehicle) : null, kg ? kg : null, v.region];
   const chosen = parts.filter((p): p is string => p !== null && p !== "");
-  return chosen.length === 0 ? "Any cargo, vehicle and region" : chosen.join(" · ");
+  return chosen.length === 0 ? "Any company, cargo, vehicle and region" : chosen.join(" · ");
 }
 
-const hasFilters = (v: FilterValues) => [v.cargo, v.vehicle, v.minKg, v.region].some((x) => x !== null && x !== "");
+const hasFilters = (v: FilterValues) => [v.name, v.cargo, v.vehicle, v.minKg, v.region].some((x) => x !== null && x !== "");
+
+function NameBox({ value }: { value: string | null }) {
+  return (
+    <Field label="Company name" look="caps">
+      <input name="name" type="search" maxLength={MAX_NAME} autoComplete="off" defaultValue={value ?? ""} className={control} placeholder="e.g. Tyre Movers" />
+    </Field>
+  );
+}
 
 function CargoTiles({ value, big }: { value: string | null; big: boolean }) {
   const choices = ["", ...CARGO_TYPES];
@@ -75,6 +83,7 @@ export function FilterForm({ values, variant = "rail" }: { values: FilterValues;
   if (variant === "home") {
     return (
       <form method="get" action="/search" className={styles.home} aria-label="Find carriers">
+        <NameBox value={values.name} />
         <CargoTiles value={values.cargo} big />
         <div className={styles.homeFields}>
           <Selects values={values} />
@@ -99,6 +108,7 @@ export function FilterForm({ values, variant = "rail" }: { values: FilterValues;
         </span>
       </summary>
       <form method="get" action="/search" className={styles.form} aria-label="Filters">
+        <NameBox value={values.name} />
         <CargoTiles value={values.cargo} big={false} />
         <Selects values={values} />
         <button type="submit" className={styles.update}>

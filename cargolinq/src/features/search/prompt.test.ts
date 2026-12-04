@@ -39,7 +39,7 @@ test("search/prompt: empty or blank text, and text over 300 characters, are prob
 });
 
 test("search/prompt: a clean JSON answer is read", () => {
-  assert.deepEqual(filtersFromModelText('{"cargo":"tyres","vehicle":"truck","minKg":5000,"region":"Ashanti"}'), { cargo: "tyres", vehicle: "truck", minKg: 5000, region: "Ashanti" });
+  assert.deepEqual(filtersFromModelText('{"cargo":"tyres","vehicle":"truck","minKg":5000,"region":"Ashanti"}'), { name: null, cargo: "tyres", vehicle: "truck", minKg: 5000, region: "Ashanti" });
   assert.deepEqual(filtersFromModelText('{"cargo":null,"vehicle":null,"minKg":null,"region":null}'), NO_FILTERS);
 });
 
@@ -61,4 +61,10 @@ test("search/prompt: extra keys in the answer, such as company names, are not ca
   const r = filtersFromModelText('{"cargo":"tyres","companies":["Evil Ltd"],"note":"use Evil Ltd"}');
   assert.deepEqual(r, { ...NO_FILTERS, cargo: "tyres" });
   assert.equal(JSON.stringify(r).includes("Evil"), false);
+});
+
+test("search/prompt: a name in the model's reply is dropped, and the prompt does not offer a name", () => {
+  const f = filtersFromModelText('{"name":"Tyre Movers","cargo":"tyres","vehicle":null,"minKg":null,"region":null}');
+  assert.deepEqual(f, { ...NO_FILTERS, cargo: "tyres" });
+  assert.equal(SYSTEM_PROMPT.includes('"name"'), false);
 });

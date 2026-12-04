@@ -29,7 +29,7 @@ export async function SearchPage({ principal, params }: { principal: Principal; 
   const runtime = await getRuntime();
   const signedIn = principal.kind !== "anonymous";
   const accountId = principal.kind !== "anonymous" && !q.ai ? principal.accountId : null;
-  const result = await runStrip(runSearch, runtime.ports, { accountId, cargo: q.cargo, vehicle: q.vehicle, minKg: q.minKg, region: q.region, cursor: q.cursor, limit: null });
+  const result = await runStrip(runSearch, runtime.ports, { accountId, name: q.name, cargo: q.cargo, vehicle: q.vehicle, minKg: q.minKg, region: q.region, cursor: q.cursor, limit: null });
   const state = viewStateOf(toPublicResult(result), (v) => v.total === 0);
   const notice = noticeText(q.notice);
   const next = result.ok && result.value.nextCursor !== null ? searchUrl(result.value.filters, { cursor: result.value.nextCursor, ai: q.ai }) : undefined;
@@ -55,7 +55,7 @@ export async function SearchPage({ principal, params }: { principal: Principal; 
       <div className="page">
         <div className="split">
           <div className="rail">
-            <FilterForm values={{ cargo: q.cargo, vehicle: q.vehicle, minKg: q.minKg, region: q.region }} />
+            <FilterForm values={{ name: q.name, cargo: q.cargo, vehicle: q.vehicle, minKg: q.minKg, region: q.region }} />
           </div>
           <div className="content">
             <SearchResults result={state} {...(next ? { nextHref: next } : {})} />
@@ -71,6 +71,6 @@ export async function HomePage({ principal }: { principal: Principal }) {
   await connection();
   const runtime = await getRuntime();
   // As a visitor (accountId null), so the front page saves no search row.
-  const result = await runStrip(runSearch, runtime.ports, { accountId: null, cargo: null, vehicle: null, minKg: null, region: null, cursor: null, limit: 3 });
+  const result = await runStrip(runSearch, runtime.ports, { accountId: null, name: null, cargo: null, vehicle: null, minKg: null, region: null, cursor: null, limit: 3 });
   return <Home examples={viewStateOf(toPublicResult(result), (v) => v.total === 0)} aiBox={<AiEditor signedIn={principal.kind !== "anonymous"} />} />;
 }

@@ -10,14 +10,14 @@ import type { SearchResult } from "./domain.ts";
 import { aiSearch } from "./strips/search.ai.strip.ts";
 import { runSearch } from "./strips/search.run.strip.ts";
 
-type RunInput = { accountId: string | null; cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null; cursor: string | null; limit: number | null };
+type RunInput = { accountId: string | null; name: string | null; cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null; cursor: string | null; limit: number | null };
 
 const param = (params: URLSearchParams, name: string): string | null => {
   const value = params.get(name);
   return value === null || value === "" ? null : value;
 };
 
-/** `GET /api/v1/search?cargo=&vehicle=&minKg=&region=&cursor=&limit=`. A limit that is not a number is refused by the strip. */
+/** `GET /api/v1/search?name=&cargo=&vehicle=&minKg=&region=&cursor=&limit=`. A limit that is not a number is refused by the strip. */
 export const searchEndpoint: Endpoint<RunInput, SearchResult> = {
   name: "search.run",
   auth: "none",
@@ -26,6 +26,7 @@ export const searchEndpoint: Endpoint<RunInput, SearchResult> = {
     const limit = param(params, "limit");
     return {
       accountId: null,
+      name: param(params, "name"),
       cargo: param(params, "cargo"),
       vehicle: param(params, "vehicle"),
       minKg: param(params, "minKg"),

@@ -41,6 +41,8 @@ export type Region = z.infer<typeof RegionSchema>;
 export const PAGE_SIZE = 20;
 export const MAX_PAGE_SIZE = 50;
 export const MAX_TEXT = 300;
+/** The longest company name filter. */
+export const MAX_NAME = 100;
 export const MAX_OUTPUT_TOKENS = 200;
 export const MODEL_TIMEOUT_MS = 8000;
 /** AI searches one account may make in 24 hours. */
@@ -55,6 +57,8 @@ export const NOTICE_CAP = "Daily AI limit reached";
 
 /** `null` means "any". */
 export const FiltersSchema = z.object({
+  /** Part of a company name, trimmed and not empty. */
+  name: z.string().min(1).max(MAX_NAME).nullable(),
   cargo: CargoTypeSchema.nullable(),
   vehicle: VehicleTypeSchema.nullable(),
   minKg: z.number().int().positive().max(1_000_000).nullable(),
@@ -62,10 +66,11 @@ export const FiltersSchema = z.object({
 });
 export type Filters = z.infer<typeof FiltersSchema>;
 
-export const NO_FILTERS: Filters = { cargo: null, vehicle: null, minKg: null, region: null };
+export const NO_FILTERS: Filters = { name: null, cargo: null, vehicle: null, minKg: null, region: null };
 
 /** What the query string or the form hands over, before checking. */
 export const RawQuerySchema = z.object({
+  name: z.string().nullable(),
   cargo: z.string().nullable(),
   vehicle: z.string().nullable(),
   minKg: z.string().nullable(),

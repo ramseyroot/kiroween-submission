@@ -7,6 +7,7 @@ import type { Filters } from "./domain.ts";
 export type PageParams = Record<string, string | string[] | undefined>;
 
 export type PageQuery = {
+  name: string | null;
   cargo: string | null;
   vehicle: string | null;
   minKg: string | null;
@@ -26,6 +27,7 @@ const one = (value: string | string[] | undefined): string | null => {
 export function readQuery(params: PageParams): PageQuery {
   const notice = one(params.notice);
   return {
+    name: one(params.name),
     cargo: one(params.cargo),
     vehicle: one(params.vehicle),
     minKg: one(params.minKg),
@@ -39,6 +41,7 @@ export function readQuery(params: PageParams): PageQuery {
 /** The address of a manual search with these filters. Empty filters are left out. */
 export function searchUrl(filters: Filters, extra: { cursor?: string | null; ai?: boolean; notice?: "cap" | "off" | null } = {}): string {
   const params = new URLSearchParams();
+  if (filters.name) params.set("name", filters.name);
   if (filters.cargo) params.set("cargo", filters.cargo);
   if (filters.vehicle) params.set("vehicle", filters.vehicle);
   if (filters.minKg !== null) params.set("minKg", String(filters.minKg));

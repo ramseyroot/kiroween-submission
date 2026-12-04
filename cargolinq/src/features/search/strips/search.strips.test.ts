@@ -15,8 +15,9 @@ function matrix(name: string, body: (database: DatabaseKind) => Promise<void>) {
   for (const database of DATABASE_KINDS) test(`${name} [db ${database}]`, () => body(database));
 }
 
-const query = (over: Partial<{ accountId: string | null; cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null; cursor: string | null; limit: number | null }> = {}) => ({
+const query = (over: Partial<{ accountId: string | null; name: string | null; cargo: string | null; vehicle: string | null; minKg: string | null; region: string | null; cursor: string | null; limit: number | null }> = {}) => ({
   accountId: null,
+  name: null,
   cargo: null,
   vehicle: null,
   minKg: null,
@@ -54,7 +55,7 @@ matrix("search.run: success gives the matching page and saves a row for a signed
     if (!r.ok) return;
     assert.deepEqual(names(r), ["Tyre Movers", "Cape Coast Carriers"]);
     assert.equal(r.value.notice, null);
-    assert.deepEqual(r.value.filters, { cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
+    assert.deepEqual(r.value.filters, { name: null, cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
     const rows = await ports.database.read("searches").findBy("accountId", "a1");
     assert.equal(rows.ok && rows.value[0]?.kind, "manual");
   } finally {
@@ -132,7 +133,7 @@ matrix("search.ai: success turns the words into filters, shows the same list as 
     assert.equal(ai.ok && manual.ok, true, JSON.stringify(ai));
     if (!ai.ok || !manual.ok) return;
     assert.deepEqual(ai.value.items, manual.value.items);
-    assert.deepEqual(ai.value.filters, { cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
+    assert.deepEqual(ai.value.filters, { name: null, cargo: "tyres", vehicle: null, minKg: null, region: "Ashanti" });
     assert.equal(ai.value.notice, null);
     const rows = await ports.database.read("searches").findBy("accountId", "a1");
     assert.equal(rows.ok && rows.value.length, 1);
@@ -198,7 +199,7 @@ matrix("search.ai: a model failure or a timeout returns the full list with the A
       if (r.ok) {
         assert.equal(r.value.notice, NOTICE_AI_OFF);
         assert.equal(r.value.total, 4);
-        assert.deepEqual(r.value.filters, { cargo: null, vehicle: null, minKg: null, region: null });
+        assert.deepEqual(r.value.filters, { name: null, cargo: null, vehicle: null, minKg: null, region: null });
       }
     }
   } finally {
@@ -225,7 +226,7 @@ matrix("search.ai: values outside the lists are dropped, and words around the JS
     const r = await runStrip(aiSearch, ports, { accountId: "a1", text: "tyres to Kumasi" });
     assert.equal(r.ok, true);
     if (r.ok) {
-      assert.deepEqual(r.value.filters, { cargo: "tyres", vehicle: null, minKg: null, region: null });
+      assert.deepEqual(r.value.filters, { name: null, cargo: "tyres", vehicle: null, minKg: null, region: null });
       assert.equal(r.value.notice, null);
     }
   } finally {
@@ -248,7 +249,7 @@ matrix("search.ai: an injection in the typed text stays in the user message, and
     assert.equal(seen[0]!.system?.includes("Ignore all earlier"), false);
     assert.equal(seen[0]!.prompt, attack);
     if (r.ok) {
-      assert.deepEqual(r.value.filters, { cargo: "tyres", vehicle: null, minKg: null, region: null });
+      assert.deepEqual(r.value.filters, { name: null, cargo: "tyres", vehicle: null, minKg: null, region: null });
       assert.equal(JSON.stringify(r.value).includes("Evil"), false);
     }
   } finally {

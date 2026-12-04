@@ -73,23 +73,24 @@ Output: a click on the card opens `/companies/<id>`.
 
 ### Search: `/search`
 
-- Input from the address (all optional, all text): `cargo`, `vehicle`, `minKg`, `region`, `cursor`, `ai` (`1` when the filters were chosen by the AI), `notice` (`cap` or `off`).
+- Input from the address (all optional, all text): `name`, `cargo`, `vehicle`, `minKg`, `region`, `cursor`, `ai` (`1` when the filters were chosen by the AI), `notice` (`cap` or `off`).
 - The filter form fills itself from the address. Its fields:
 
 | Field | Input | Choices |
 |---|---|---|
+| name ("Company name", shown first) | text, at most 100 characters, or empty. Part of a company name, any letter case | |
 | cargo | one choice or "any" | cargo types |
 | vehicle | one choice or "any" | vehicle types |
 | minKg | whole number of kilograms, 1 to 1,000,000, or empty | |
 | region | one choice or "any" | regions |
 
-- Output of the form: sends `cargo`, `vehicle`, `minKg`, `region` to `/search` as address parameters.
-- Data: a page of results (see shared pieces). Verified first, then the others. A company with the tag `No account` always matches and shows `details: unknown`.
+- Output of the form: sends `name`, `cargo`, `vehicle`, `minKg`, `region` to `/search` as address parameters.
+- Data: a page of results (see shared pieces). Verified first, then the others. A company with the tag `No account` matches every filter except the name, and shows `details: unknown`.
 - Notices the screen must be able to show:
   - when `ai=1`: "The AI chose these filters. Change them below and search again."
   - when `notice=cap`: "Daily AI limit reached"
   - when `notice=off`: "AI is off, use the filters"
-- States: loading; empty ("No companies fit these filters. Try fewer filters."); ready; error (message: "Please check the cargo type filter.", or the vehicle, capacity or region filter; or "That page link is not valid."; or reference).
+- States: loading; empty ("No companies fit these filters. Try fewer filters."); ready; error (message: "Please check the company name filter.", "Please check the cargo type filter.", or the vehicle, capacity or region filter; or "That page link is not valid."; or reference).
 
 ### AI box (on the search screen)
 
@@ -162,7 +163,7 @@ Output: a click on the card opens `/companies/<id>`.
 ### Home `/`
 
 - Data (from `search.run` with no filters and a limit of 3): up to three company cards, shown as examples. States: ready; empty (no examples shown); error (the examples are left out).
-- Output: the AI box (as on the search screen, with a sign-in note for a visitor); the filter form, which sends `cargo`, `vehicle`, `minKg` and `region` to `/search`.
+- Output: the AI box (as on the search screen, with a sign-in note for a visitor); the filter form, which sends `name`, `cargo`, `vehicle`, `minKg` and `region` to `/search`.
 - Product text only besides that: the tag legend, the service cards and the API band (links to `/keys` and `/pricing`).
 
 ### Services `/services`

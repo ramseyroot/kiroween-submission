@@ -20,7 +20,7 @@ type Route = { method: "GET" | "POST"; path: string; does: string; keyNeeded: bo
 
 /** The public API routes. Product text: the routes exist in `src/app/api/v1`. */
 const ROUTES: readonly Route[] = [
-  { method: "GET", path: "/api/v1/search", does: "Find companies by cargo, vehicle, minimum capacity (minKg) and region. Pages with cursor and limit.", keyNeeded: false },
+  { method: "GET", path: "/api/v1/search", does: "Find companies by name, cargo, vehicle, minimum capacity (minKg) and region. Pages with cursor and limit.", keyNeeded: false },
   { method: "POST", path: "/api/v1/search/ai", does: "Describe the cargo in your own words, as JSON { \"text\": \"...\" }. Returns the filters it read and the companies that fit.", keyNeeded: true },
   { method: "GET", path: "/api/v1/companies", does: "Every listed company, verified first. Pages with cursor and limit.", keyNeeded: false },
   { method: "GET", path: "/api/v1/companies/{id}", does: "One company: contact details, vehicles, services and prices.", keyNeeded: false },

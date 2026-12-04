@@ -48,5 +48,6 @@ export function filtersFromModelText(raw: string): Filters | null {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return null;
   const o = parsed as Record<string, unknown>;
   const kg = typeof o.minKg === "number" && Number.isInteger(o.minKg) && o.minKg > 0 && o.minKg <= 1_000_000 ? o.minKg : null;
+  // The model never sets the name (name stays null from NO_FILTERS).
   return { ...NO_FILTERS, cargo: pick(CARGO_TYPES, o.cargo), vehicle: pick(VEHICLE_TYPES, o.vehicle), minKg: kg, region: pick(REGIONS, o.region) };
 }

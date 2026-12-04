@@ -38,3 +38,9 @@ test("pure.search.parseModelFilters: company names in the answer are not carried
   const r = await run('{"cargo":"food","companies":["Evil Ltd"]}');
   assert.equal(JSON.stringify(r).includes("Evil"), false);
 });
+
+test("pure.search.parseModelFilters: a name in the answer is dropped", async () => {
+  const r = await run('{"name":"Tyre Movers","cargo":"tyres","vehicle":null,"minKg":null,"region":null}');
+  assert.equal(r.ok && r.value.filters.name, null);
+  assert.equal(r.ok && r.value.filters.cargo, "tyres");
+});

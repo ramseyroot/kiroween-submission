@@ -13,7 +13,7 @@ test("search/directory: a packed list reads back", () => {
 
 test("search/directory: the row of a saved search has the filters and token counts and no typed text", () => {
   const row = searchRecord("s1", "a1", "ai", { ...NO_FILTERS, cargo: "tyres" }, { inputTokens: 30, outputTokens: 8 });
-  assert.deepEqual(row, { id: "s1", accountId: "a1", kind: "ai", filters: '{"cargo":"tyres","vehicle":null,"minKg":null,"region":null}', inputTokens: 30, outputTokens: 8 });
+  assert.deepEqual(row, { id: "s1", accountId: "a1", kind: "ai", filters: '{"name":null,"cargo":"tyres","vehicle":null,"minKg":null,"region":null}', inputTokens: 30, outputTokens: 8 });
 });
 
 for (const database of DATABASE_KINDS) {

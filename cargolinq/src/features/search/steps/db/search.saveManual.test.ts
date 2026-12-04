@@ -28,7 +28,7 @@ for (const database of DATABASE_KINDS) {
     assert.equal(rows.ok && rows.value.length, 1);
     if (rows.ok) {
       assert.equal(rows.value[0]!.kind, "manual");
-      assert.equal(rows.value[0]!.filters, '{"cargo":"tyres","vehicle":null,"minKg":null,"region":null}');
+      assert.equal(rows.value[0]!.filters, '{"name":null,"cargo":"tyres","vehicle":null,"minKg":null,"region":null}');
       assert.deepEqual([rows.value[0]!.inputTokens, rows.value[0]!.outputTokens], [0, 0]);
     }
   });

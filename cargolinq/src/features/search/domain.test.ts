@@ -14,7 +14,7 @@ test("search/domain: the constants match the plan", () => {
 
 test("search/domain: filters accept nulls and good values, and refuse the rest", () => {
   assert.equal(FiltersSchema.safeParse(NO_FILTERS).success, true);
-  assert.equal(FiltersSchema.safeParse({ cargo: "tyres", vehicle: "truck", minKg: 5000, region: "Ashanti" }).success, true);
+  assert.equal(FiltersSchema.safeParse({ name: null, cargo: "tyres", vehicle: "truck", minKg: 5000, region: "Ashanti" }).success, true);
   const bad = [
     { ...NO_FILTERS, cargo: "guns" },
     { ...NO_FILTERS, vehicle: "boat" },

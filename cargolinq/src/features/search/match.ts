@@ -6,9 +6,11 @@ import type { Card, CargoType, Directory, Filters, Page, VehicleType } from "./d
 
 type Company = Directory["companies"][number];
 
-/** A company that is not on the platform has nothing on file, so it matches any filter and shows "details unknown". */
+/** A company that is not on the platform has nothing on file, so it matches any filter except the name, and shows "details unknown". */
 function matches(company: Company, filters: Filters, directory: Directory): boolean {
   if (company.status === "suspended") return false;
+  // The name is on file for every company, so the test runs before the no_account shortcut.
+  if (filters.name !== null && !company.name.toLowerCase().includes(filters.name.toLowerCase())) return false;
   if (company.status === "no_account") return true;
   const services = directory.services.filter((s) => s.companyId === company.id);
   const vehicles = directory.vehicles.filter((v) => v.companyId === company.id);

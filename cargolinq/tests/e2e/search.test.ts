@@ -96,3 +96,20 @@ matrix("a visitor cannot use the AI search, and the manual search still works fo
     cleanup();
   }
 });
+
+matrix("the name filter finds a company by part of its name in any letter case, and keeps the other filters", async (database) => {
+  const { handle, cleanup } = await setup(database);
+  try {
+    const found = (await (await handle(new Request("http://localhost/api/v1/search?name=kumasi%20TYRE"), searchEndpoint)).json()) as Body;
+    assert.deepEqual(found.data.items.map((c) => c.name), ["Kumasi Tyre Movers"]);
+    assert.equal(found.data.filters.name, "kumasi TYRE");
+    const all = (await (await handle(new Request("http://localhost/api/v1/search"), searchEndpoint)).json()) as Body;
+    const word = (await (await handle(new Request("http://localhost/api/v1/search?name=TYRE"), searchEndpoint)).json()) as Body;
+    assert.ok(word.data.total > 0 && word.data.total < all.data.total, "a word narrows the list");
+    for (const c of word.data.items) assert.ok(c.name.toLowerCase().includes("tyre"));
+    const narrowed = (await (await handle(new Request("http://localhost/api/v1/search?name=tyre&cargo=drugs"), searchEndpoint)).json()) as Body;
+    assert.equal(narrowed.data.items.some((c) => c.name === "Kumasi Tyre Movers"), false, "the name and the other filters must both match");
+  } finally {
+    cleanup();
+  }
+});

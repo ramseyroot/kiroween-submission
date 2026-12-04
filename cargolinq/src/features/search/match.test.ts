@@ -97,3 +97,20 @@ test("search/match: nothing fits gives an empty page, not a problem", () => {
   const r = findCompanies({ companies: [{ id: "c1", name: "A", status: "verified", city: "X", region: "Ashanti" }], vehicles: [], services: [] }, { ...NO_FILTERS, cargo: "food" }, null, null);
   assert.deepEqual(r, { page: { items: [], nextCursor: null, total: 0 } });
 });
+
+test("search/match: the name filter finds part of a name, ignoring letter case", () => {
+  assert.deepEqual(names({ name: "tyre" }), ["Tyre Movers"]);
+  assert.deepEqual(names({ name: "MOVERS" }), ["Tyre Movers"]);
+  assert.deepEqual(names({ name: "nothing like it" }), []);
+});
+
+test("search/match: a company that is not on the platform is matched by its name, not by every name", () => {
+  assert.deepEqual(names({ name: "alpha" }), ["alpha Carriers"]);
+  assert.deepEqual(names({ name: "medi" }), ["Medi Route"]);
+});
+
+test("search/match: the name combines with the other filters, and a suspended company stays hidden", () => {
+  assert.deepEqual(names({ name: "e", cargo: "tyres" }), ["Tyre Movers", "alpha Carriers"]);
+  assert.deepEqual(names({ name: "movers", cargo: "drugs" }), []);
+  assert.deepEqual(names({ name: "gone" }), []);
+});
