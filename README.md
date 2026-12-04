@@ -52,13 +52,13 @@ Both live sites show a "Made with Kiro" link in the footer of every page. It poi
 
 Every one of the three folders carries a `.kiro/` directory:
 
-- **Specs first** (`.kiro/specs/<name>/`). Each change has requirements, design, a change plan and tasks. Each is reviewed before the next. PharmaDB has 11 specs and CargoLinQ has 11. Every spec has a `progress.md` that logs each task.
+- **Specs first** (`.kiro/specs/<name>/`). Each change has requirements, design, a change plan and tasks. Each is reviewed before the next. PharmaDB has 11 specs and CargoLinQ has 12 (each includes the template's 4). Every spec has a `progress.md` that logs each task.
 - **Hooks** (`.kiro/hooks/`). A Stop hook runs `pnpm check` and sends the agent back until it passes. A PreToolUse hook blocks an edit to an existing file that the committed change plan does not list.
 - **Steering** (`.kiro/steering/`). Rules loaded by file pattern.
 - **Change process.** A change plan counts only when the user commits it with `status: active`. Tasks that edit existing files run one at a time. Tasks that only create files run in parallel in their own git worktrees.
 - **One commit per task**, named `task(<spec>/<n>): <title>`.
 
-The full mapping of each judging criterion to its evidence is in `skeleton-crew/docs/kiroween-submission.md`.
+The submission checklist, the write-up and the video script are in [`KIROWEEN.md`](KIROWEEN.md). The `docs/kiroween-*.md` files inside each folder are the working notes kept during the build, and they show the plan as it stood on their dates.
 
 ## Run an app
 

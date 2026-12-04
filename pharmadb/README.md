@@ -2,13 +2,13 @@
 
 PharmaDB is a website and an API to check a food, drug, cosmetic or device against the NAFDAC (Nigeria) and Ghana FDA registers. Type a name, a brand, an ingredient or a registration number. Spelling mistakes and common names are fine, and Nigeria and Ghana are always searched one at a time.
 
-Status: PharmaDB, the API and the Cloudflare deploy are built. The register entries arrive with the scrape of the two registers (release R2). See `docs/plan/` for the plan, `docs/deploy.md` for the deploy and `.kiro/specs/` for the specs.
+Status: PharmaDB, the API, the Cloudflare deploy and the two register scrapers are built. The scrapers run on GitHub Actions every hour and fill the database slowly on the free Cloudflare plan. See `docs/plan/` for the plan, `docs/deploy.md` for the deploy and `.kiro/specs/` for the specs.
 
 ## Made with Kiro
 
 This app was made with [Kiro](https://kiro.dev), and the work shows in the repository:
 
-- **Specs first.** Every change has a spec in `.kiro/specs/<name>/`: requirements, design, change plan and tasks, each reviewed before the next. The specs for this app are `products-search`, `cloudflare-deploy`, `check-page` and `ui-redesign`.
+- **Specs first.** Every change has a spec in `.kiro/specs/<name>/`: requirements, design, change plan and tasks, each reviewed before the next. The specs for this app are `products-search`, `cloudflare-deploy`, `check-page`, `ui-redesign`, `pharmadb-brand`, `nafdac-scrape` and `ghana-scrape`, on top of the four template specs.
 - **Plans enforced by hooks.** A Kiro hook blocks edits to existing files that the committed change plan does not list, and a Stop hook sends the agent back until `pnpm check` passes.
 - **Checks, not memory.** Forty-five rules, the typecheck and all tests run in one command (`pnpm check`). Errors are values, never text that looks like data.
 - **A record of the work.** `progress.md` in each spec logs every task, every plan change and every correction, and git has one commit per task.
@@ -19,7 +19,7 @@ The site footer carries a "Made with Kiro" link on every page.
 
 A template for building apps like Lego, in code that is meant to last.
 
-Built with Kiro for the Kiroween 2026 hackathon (Skeleton Crew category). It is the foundation for two applications, Zidolia and MiniCargo, which are developed in their own repositories and will appear in `apps/` here. **Neither app is in this repository yet.**
+Built with Kiro for the Kiroween 2026 hackathon (Skeleton Crew category). Two applications were built from it: PharmaDB (`pharmadb/`), a website and API for the NAFDAC and Ghana FDA registers, and CargoLinQ (`cargolinq/`), a directory of logistics companies in Ghana. Both are in the submission repository next to this template. Each is developed in its own repository.
 
 ## The three promises
 
