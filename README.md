@@ -2,6 +2,8 @@
 
 Category: **Skeleton Crew**. Built with [Kiro](https://kiro.dev).
 
+**Video (2:27):** https://youtu.be/WuLklX-eXhs
+
 This repository holds three folders:
 
 | Folder | What it is | Live |

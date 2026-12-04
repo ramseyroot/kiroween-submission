@@ -15,7 +15,7 @@ Category: **Skeleton Crew**. Deadline: **December 4, 2026, 2:00 PM Pacific**. No
 | New project, made after October 30, 2026. Disclose existing code | First commit of the template: 2026-11-23. Libraries are listed in each `package.json` | Done. Say it in the form |
 | URL of each working app, with credentials | PharmaDB: https://nafdac-fda-api.kampuscrave.workers.dev. CargoLinQ: https://cargolinq.kampuscrave.workers.dev, sign in with `demo@example.com` / `demo-password-123` | **Open both sites in a private window before you submit** |
 | Description of features | Write-up section 2 below | Paste into Devpost |
-| Video under 3 minutes, public on YouTube, shows the apps running, no copyrighted music or third-party trademarks | Script in section 4 below | **To record and upload** |
+| Video under 3 minutes, public on YouTube, shows the apps running, no copyrighted music or third-party trademarks | https://youtu.be/WuLklX-eXhs (2:27, public). Script in section 4 below | Done |
 | How Kiro was used | Write-up section 3 below | Paste into Devpost |
 | Category named | Skeleton Crew | Pick it in the form |
 | Apps stay online and free until January 29, 2027 | Cloudflare Workers free plan. Payments are fake | Keep both sites up |
