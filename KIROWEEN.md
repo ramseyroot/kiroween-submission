@@ -72,7 +72,7 @@ Both apps run on Cloudflare Workers with a D1 database, and both show a "Made wi
 
 The rules ask about each of these.
 
-- **Kiro surfaces.** I used the Kiro CLI. *(If you used the IDE or Web too, say how they differed. The app folders also have a `CLAUDE.md` that loads the same steering files into Claude Code. If you used Claude Code for any part, say which part. Being open about it is safer than a judge finding it.)*
+- **Kiro surfaces.** I built with the Kiro CLI and Kiro Crew. Kiro wrote the specs, the template, the enforcement layer, the hooks and both apps' features. I used Claude Code only for UI work. Each app folder has a `CLAUDE.md` that loads the same `.kiro/steering/` files, so Claude Code followed the same rules, and the same `pnpm check` judged its work.
 - **Spec-driven development.** Every change began as a spec in `.kiro/specs/<name>/`: requirements, design, a change plan and tasks, each reviewed before the next. The template has 4 specs, PharmaDB 11 and CargoLinQ 12. Kiro proposed every default, and I confirmed or changed each one before it was used. The requirements grew out of the conversation: the enforcement spec went from 15 to 27 requirements as I raised parallel agents, worktrees and resuming unfinished work. Compared with vibe coding, a spec meant that when something did not match the plan, the agent stopped and asked. For example, TypeScript 7 no longer ships the compiler API that the checker needed, so Kiro blocked the task and gave me three options.
 - **Agent hooks.** `.kiro/hooks/enforcement.json`:
   - A **Stop** hook runs `pnpm check` and sends the agent back with the list of failures. After three tries in a row it tells the agent to stop and ask me, so it never loops.
@@ -81,7 +81,7 @@ The rules ask about each of these.
 - **Steering.** `core-rules.md` always loads. A separate file for each kind of code (database steps, API steps, UI, ports, environments, strips) loads only when the agent works in that folder. Loading by folder mattered most, because the agent gets the right rules at the moment it needs them.
 - **Sub-agents and worktrees.** Tasks that only create files ran in parallel, each sub-agent in its own git worktree. The hook blocked one sub-agent from writing outside its file list, and both branches were checked against their task's file list before they were merged in order.
 - **Progress log.** Each spec has a `progress.md` that logs every task start, finish, block and change of plan, so any agent can pick up unfinished work.
-- **Not used:** MCP, Kiro powers, custom agents and property-based tests. *(Change this if you used any of them.)*
+- **Not used:** MCP, Kiro powers, custom agents and property-based tests.
 
 ## 4. Video script (under 3 minutes)
 
